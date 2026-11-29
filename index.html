@@ -169,6 +169,10 @@ details p{animation:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes drop{from{opacity:.001;transform:rotate(5deg) translateY(30px)}to{opacity:1;transform:rotate(1.2deg) translateY(0)}}
 @keyframes draw{to{stroke-dashoffset:0}}
+.price s{font-size:.8em;color:var(--soft);text-decoration-thickness:1px;margin-right:.3rem}
+.deal{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.price{white-space:nowrap}
+@media (max-width:560px){.item .side{flex-wrap:wrap;gap:.4rem 1.25rem}.deal{flex-basis:100%}}
 .pname{text-decoration:none;color:inherit}
 .pname:hover{color:var(--accent)}
 button.share{background:none;border:0;padding:0;font:400 .8rem var(--f-body);color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -245,7 +249,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
           <li class="item reveal" id="phong-van-40">
             <h3><a class="pname" href="#phong-van-40">40 câu phỏng vấn nhúng <span class="kind">PDF</span></a></h3>
             <p>Những câu intern và fresher hay gặp, kèm đáp án ngắn: Cortex-M, C, bộ nhớ, ngắt, UART, I2C, SPI và vài câu HR.</p>
-            <div class="side"><span class="price">49.000đ</span><button class="buy" data-code="VW02" data-name="40 câu phỏng vấn nhúng" data-price="49.000đ" data-amount="49000" data-prefix="40PV">Mua</button><button class="share" type="button">Chép link</button></div>
+            <div class="side"><span class="deal">Ưu đãi 20 bạn đầu tiên</span><span class="price"><s>99.000đ</s> 49.000đ</span><button class="buy" data-code="VW02" data-name="40 câu phỏng vấn nhúng" data-price="49.000đ" data-amount="49000" data-prefix="40PV">Mua</button><button class="share" type="button">Chép link</button></div>
           </li>
           <li class="item reveal" id="planner">
             <h3><a class="pname" href="#planner">Planner &amp; Tracker <span class="kind">Excel</span></a></h3>
