@@ -1,12 +1,307 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trang cá nhân của tôi</title>
-</head>
-<body>
-  <h1>Xin chào!</h1>
-  <p>Đây là trang GitHub Pages đầu tiên của tôi.</p>
-</body>
-</html>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VUWEED</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="VUWEED: tài liệu, lộ trình học nhúng và mentor 1:1 online từ một kỹ sư firmware 5 năm kinh nghiệm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;600&display=swap">
+<style>
+/* Layout: a quiet catalogue on paper. One wide left margin, text hangs from it; products read like a menu, not cards. Single light look by choice. */
+:root{
+  --paper:#f2ece2; --paper-2:#f8f4ee; --ink:#2b2621; --soft:#7d746a; --hair:#ddd3c5;
+  --accent:#1800ad;
+  --f-display:"Cormorant Garamond","Garamond","Times New Roman",serif;
+  --f-body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:300 17px/1.8 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+em{font-style:italic}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.label{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:400}
+.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s}
+.link:hover{color:var(--accent)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+
+/* header */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.6rem}
+.logo{height:44px;width:auto;display:block}
+nav{display:flex;gap:2rem;font-size:.92rem}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+@media (max-width:760px){nav{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:4rem;align-items:end;padding-block:4.5rem 6rem}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(2.9rem,6.6vw,5.4rem);letter-spacing:-.01em;line-height:1.02}
+.hero h1 em{color:var(--accent)}
+.hero .lead{margin-top:2rem;max-width:30em;color:var(--soft)}
+.hero .acts{margin-top:2.5rem;display:flex;gap:2.25rem;flex-wrap:wrap;font-weight:400}
+figure{margin:0}
+.print{background:var(--paper-2);padding:14px 14px 0;box-shadow:0 1px 0 var(--hair),0 30px 60px -40px rgba(60,40,20,.35);transform:rotate(1.2deg)}
+.print img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+figcaption{font:italic 400 1rem var(--f-display);color:var(--soft);padding:.8rem 0 1rem}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:3rem;padding-block:2.5rem 4rem}.print{transform:none}}
+
+/* sections */
+section{padding-block:5.5rem}
+.sec{display:grid;grid-template-columns:3fr 9fr;gap:3rem}
+.sec>*{min-width:0}
+.sec h2{font-size:clamp(2.1rem,4vw,3rem)}
+.sec .intro{color:var(--soft);max-width:34em;margin-top:1rem}
+@media (max-width:820px){.sec{grid-template-columns:1fr;gap:1.25rem}}
+.rule{height:1px;background:var(--hair);border:0;margin:0}
+
+/* catalogue */
+.menu{list-style:none;margin:2.5rem 0 0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:.4rem 2rem;padding-block:1.8rem;border-top:1px solid var(--hair)}
+.item:last-child{border-bottom:1px solid var(--hair)}
+.item h3{font-size:1.85rem}
+.item .kind{font:italic 400 1.05rem var(--f-display);color:var(--soft);margin-left:.4rem}
+.item p{grid-column:1;color:var(--soft);max-width:36em}
+.item .side{grid-column:2;grid-row:1/span 2;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+.price{font:400 1.6rem var(--f-display);font-variant-numeric:lining-nums}
+button.buy{background:none;border:0;padding:0 0 2px;font:400 .95rem var(--f-body);color:var(--ink);border-bottom:1px solid currentColor;cursor:pointer}
+button.buy:hover{color:var(--accent)}
+@media (max-width:560px){.item{grid-template-columns:1fr}.item .side{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between;align-items:baseline;text-align:left;margin-top:.6rem}}
+.combo{margin-top:1.5rem;color:var(--soft);font-size:.95rem}
+
+/* roadmap */
+.months{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.75rem 2.5rem}
+.months li{min-width:0}
+.months .n{font:italic 400 3.2rem/1 var(--f-display);color:var(--accent);opacity:.85}
+.months h3{font-size:1.4rem;margin-top:.6rem}
+.months p{color:var(--soft);font-size:.95rem;margin-top:.4rem}
+@media (max-width:820px){.months{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.months{grid-template-columns:1fr}}
+
+/* mentor */
+.band{background:var(--paper-2)}
+blockquote{margin:2.5rem 0 0;font:italic 400 clamp(1.5rem,2.8vw,2.1rem)/1.35 var(--f-display);max-width:24em}
+.sessions{margin:3rem 0 0;display:grid;grid-template-columns:8rem 1fr;gap:0}
+.sessions dt,.sessions dd{padding-block:1rem;border-top:1px solid var(--hair);margin:0}
+.sessions dt{font:italic 400 1.15rem var(--f-display);color:var(--soft)}
+.sessions dd span{display:block;color:var(--soft);font-size:.93rem}
+@media (max-width:480px){.sessions{grid-template-columns:5.5rem 1fr}}
+.terms{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;color:var(--soft);font-size:.96rem}
+.terms b{display:block;font-weight:600;color:var(--ink);margin-bottom:.3rem;font-size:.85rem;letter-spacing:.06em}
+@media (max-width:560px){.terms{grid-template-columns:1fr}}
+.form-cta{margin-top:3rem;display:inline-block;font:400 1.6rem var(--f-display);text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent);padding-bottom:4px}
+
+/* buy steps */
+.steps{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.steps div{min-width:0}
+.steps h3{font-size:1.45rem}
+.steps p{color:var(--soft);font-size:.95rem;margin-top:.5rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:1.75rem}}
+
+/* faq */
+details{border-top:1px solid var(--hair);padding-block:1.25rem}
+details:last-of-type{border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;list-style:none;font:400 1.35rem var(--f-display);display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--soft);font-family:var(--f-body);font-weight:300}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:.6rem;max-width:38em}
+.faq{margin-top:2.5rem}
+
+footer .wrap{padding-block:3.5rem 3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--soft);font-size:.9rem;align-items:flex-end}
+footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
+
+/* order panel */
+.ov{position:fixed;inset:0;background:rgba(43,38,33,.35);display:grid;place-items:center;z-index:20;padding:1rem;backdrop-filter:blur(3px)}
+.panel{background:var(--paper-2);max-width:420px;width:100%;padding:2.25rem;display:flex;flex-direction:column;gap:1.25rem;max-height:90vh;overflow:auto}
+.panel h3{font-size:1.9rem}
+.qr{aspect-ratio:1;max-width:200px;width:100%;margin:.25rem auto;border:1px solid var(--hair);display:grid;place-items:center;text-align:center;color:var(--soft);font:italic 400 1rem/1.4 var(--f-display);padding:1.25rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin:0}
+.kv dt{color:var(--soft)} .kv dd{margin:0;font-weight:600}
+.panel .small{color:var(--soft);font-size:.9rem}
+.panel .row{display:flex;justify-content:space-between;gap:1rem}
+@media (prefers-reduced-motion:no-preference){.hero h1,.hero .lead,.print{animation:rise .9s ease both}.hero .lead{animation-delay:.12s}.print{animation-delay:.2s}
+@keyframes rise{from{opacity:.001;translate:0 14px}to{opacity:1;translate:0 0}}}
+</style>
+</head><body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="VUWEED"><img class="logo" src="logo-black.png" alt="VUWEED"></a>
+    <nav>
+      <a href="#tai-lieu">Tài liệu</a>
+      <a href="#lo-trinh">Lộ trình</a>
+      <a href="#mentor">Mentor</a>
+      <a href="https://www.tiktok.com/@theweedyguy" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="label">Embedded · Firmware · Tiếng Việt</p>
+      <h1 style="margin-top:1.5rem">Học nhúng <em>chậm mà chắc</em>, có người đi cùng.</h1>
+      <p class="lead">Mình là một kỹ sư firmware, năm năm làm việc với STM32, ESP32 và FreeRTOS. Ở đây mình để lại những tài liệu, lộ trình và buổi mentor mà ngày xưa mình ước có người đưa cho.</p>
+      <div class="acts">
+        <a class="link" href="#tai-lieu">Xem tài liệu</a>
+        <a class="link" href="#mentor">Tìm hiểu mentor 1:1</a>
+      </div>
+    </div>
+    <figure class="print">
+      <img src="kit.jpg" alt="Bộ đồ nghề khởi đầu: board vi điều khiển, breadboard, cảm biến nhiệt ẩm, dây cắm và pin" width="1000" height="750">
+      <figcaption>Bộ đồ nghề đầu tiên, khoảng sáu trăm nghìn.</figcaption>
+    </figure>
+  </div>
+
+
+  <section id="tai-lieu">
+    <div class="wrap sec">
+      <div><p class="label">Tài liệu</p></div>
+      <div>
+        <h2>Những thứ mình dùng thật, viết lại cho bạn.</h2>
+        <p class="intro">Chuyển khoản xong là nhận link trong ngày. Khi tài liệu được cập nhật, bạn nhận bản mới qua cùng link đó.</p>
+        <ul class="menu">
+          <li class="item">
+            <h3>Embedded Roadmap <span class="kind">Notion</span></h3>
+            <p>Lộ trình sáu tháng từ con số không đến lúc đi phỏng vấn fresher. Có bảng tick theo tuần, kho dự án thực hành và mẫu tự review mỗi Chủ nhật.</p>
+            <div class="side"><span class="price">149.000đ</span><button class="buy" data-code="VW01" data-name="Embedded Roadmap" data-price="149.000đ">Mua</button></div>
+          </li>
+          <li class="item">
+            <h3>50 câu phỏng vấn nhúng <span class="kind">PDF</span></h3>
+            <p>Những câu intern và fresher hay gặp, kèm đáp án ngắn: Cortex-M, C, bộ nhớ, ngắt, UART, I2C, SPI và vài câu HR.</p>
+            <div class="side"><span class="price">199.000đ</span><button class="buy" data-code="VW02" data-name="50 câu phỏng vấn nhúng" data-price="199.000đ">Mua</button></div>
+          </li>
+          <li class="item">
+            <h3>Planner &amp; Tracker <span class="kind">Excel</span></h3>
+            <p>Theo dõi giờ học, tiến độ từng chủ đề và danh sách nơi đã nộp CV thực tập, trong một file.</p>
+            <div class="side"><span class="price">99.000đ</span><button class="buy" data-code="VW03" data-name="Planner & Tracker" data-price="99.000đ">Mua</button></div>
+          </li>
+        </ul>
+        <p class="combo">Lấy cả ba với giá 349.000đ. <button class="buy" data-code="VW00" data-name="Trọn bộ ba tài liệu" data-price="349.000đ">Mua trọn bộ</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lo-trinh" class="band">
+    <div class="wrap sec">
+      <div><p class="label">Lộ trình</p></div>
+      <div>
+        <h2>Sáu tháng, mỗi ngày một giờ.</h2>
+        <p class="intro">Bản tóm tắt để bạn hình dung đường đi. Bản đầy đủ có checklist từng tuần nằm trong Embedded Roadmap.</p>
+        <ol class="months">
+          <li><span class="n">1</span><h3>C cho nhúng</h3><p>Con trỏ, struct, phép toán bit. Viết được driver GPIO bằng thanh ghi.</p></li>
+          <li><span class="n">2</span><h3>Vi điều khiển</h3><p>GPIO, timer, UART, ngắt. Đọc cảm biến và in log qua UART.</p></li>
+          <li><span class="n">3</span><h3>Giao tiếp</h3><p>I2C, SPI, DMA. Một màn OLED và vài cảm biến cùng chạy.</p></li>
+          <li><span class="n">4</span><h3>RTOS</h3><p>Task, queue, mutex, semaphore. Một hệ thống đa task trên FreeRTOS.</p></li>
+          <li><span class="n">5</span><h3>Debug</h3><p>Watchdog, log, unit test. Sửa một bug khó và viết README tử tế.</p></li>
+          <li><span class="n">6</span><h3>Đi phỏng vấn</h3><p>CV một trang, ôn câu hỏi, phỏng vấn thử, gửi CV tới mười công ty.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="mentor">
+    <div class="wrap sec">
+      <div><p class="label">Mentor 1:1</p></div>
+      <div>
+        <h2>Một tháng, một người kèm.</h2>
+        <blockquote>Mình không giảng bài. Mình định hướng, đọc code, góp ý và gỡ rối cùng bạn. Phần làm là của bạn.</blockquote>
+        <dl class="sessions">
+          <dt>Trước tiên</dt><dd>Form khảo sát và một cuộc gọi mười lăm phút<span>để hiểu bạn đang ở đâu</span></dd>
+          <dt>Buổi một</dt><dd>Bản đồ ngành nhúng<span>lộ trình ba đến sáu tháng của riêng bạn</span></dd>
+          <dt>Buổi hai</dt><dd>C cho vi điều khiển, đọc datasheet<span>chốt đề tài project</span></dd>
+          <dt>Buổi ba</dt><dd>Ngoại vi và debug bằng logic analyzer<span>project chạy được phần lõi</span></dd>
+          <dt>Buổi bốn</dt><dd>Git, README và video demo<span>repo GitHub công khai</span></dd>
+          <dt>Buổi năm</dt><dd>CV một trang và cách xin thực tập<span>danh sách mười lăm nơi để nộp</span></dd>
+          <dt>Buổi sáu</dt><dd>Phỏng vấn thử<span>có chấm điểm và kế hoạch ba mươi ngày tiếp theo</span></dd>
+        </dl>
+        <div class="terms">
+          <div><b>Hình thức</b>Online qua Google Meet hoặc Zoom, chia sẻ màn hình và camera soi board. Bạn không cần bật cam.</div>
+          <div><b>Thời lượng</b>Sáu buổi, mỗi buổi chín mươi đến một trăm hai mươi phút, giờ theo lịch của bạn.</div>
+          <div><b>Số lượng</b>Mỗi tháng mình chỉ nhận ba đến bốn bạn để có thời gian đọc bài kỹ.</div>
+          <div><b>Học phí</b>Từ 2,5 đến 4 triệu tuỳ lộ trình. Bạn điền form trước, mình đọc rồi báo giá cụ thể.</div>
+        </div>
+        <a class="form-cta" href="https://docs.google.com/forms/d/1plN9dAdzoc4i3kBCdUIHrQ_3iIMOQ8Or2cHwGcbkTuo/viewform" target="_blank" rel="noopener">Điền form đăng ký</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cach-mua" class="band">
+    <div class="wrap sec">
+      <div><p class="label">Cách mua</p></div>
+      <div>
+        <h2>Ba bước, không cần tài khoản.</h2>
+        <div class="steps">
+          <div><h3>Chọn</h3><p>Bấm "Mua" ở tài liệu bạn cần để thấy mã QR và nội dung chuyển khoản.</p></div>
+          <div><h3>Chuyển khoản</h3><p>Quét mã bằng app ngân hàng, ghi mã tài liệu kèm email hoặc số Zalo.</p></div>
+          <div><h3>Nhận link</h3><p>Mình gửi link qua email hoặc Zalo trong vòng hai mươi bốn giờ.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hoi-dap">
+    <div class="wrap sec">
+      <div><p class="label">Hỏi đáp</p></div>
+      <div class="faq">
+        <details><summary>Chưa biết gì thì nên bắt đầu từ đâu?</summary><p>Bắt đầu với Embedded Roadmap. Tháng đầu chỉ cần máy tính để học C, chưa phải mua board.</p></details>
+        <details><summary>Học mentor cần chuẩn bị gì?</summary><p>Máy tính, mạng ổn định và một board STM32 hoặc ESP32. Danh sách đồ cần mua mình gửi sau cuộc gọi đầu.</p></details>
+        <details><summary>Chuyển khoản rồi mà chưa nhận được link?</summary><p>Nhắn mình qua TikTok @theweedyguy kèm ảnh giao dịch, mình kiểm tra và gửi lại ngay.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sign">VUWEED</span>
+    <span>Nội dung nhúng bằng tiếng Việt · <a class="link" href="https://www.tiktok.com/@theweedyguy" target="_blank" rel="noopener">TikTok @theweedyguy</a></span>
+  </div>
+</footer>
+
+<div class="ov" id="ov" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+    <p class="label">Đơn hàng</p>
+    <h3 id="ov-title">Tài liệu</h3>
+    <div class="qr" id="qr">Mã VietQR sẽ nằm ở đây</div>
+    <dl class="kv">
+      <dt>Số tiền</dt><dd id="ov-price"></dd>
+      <dt>Nội dung</dt><dd id="ov-note"></dd>
+    </dl>
+    <p class="small">Thay chữ "email" bằng email hoặc số Zalo của bạn. Link sẽ đến trong vòng hai mươi bốn giờ.</p>
+    <div class="row">
+      <button class="buy" id="ov-copy">Chép nội dung</button>
+      <button class="buy" id="ov-close">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ov=document.getElementById('ov'),last=null;
+  document.querySelectorAll('[data-code]').forEach(function(b){
+    b.addEventListener('click',function(){
+      last=b;
+      document.getElementById('ov-title').textContent=b.dataset.name;
+      document.getElementById('ov-price').textContent=b.dataset.price;
+      document.getElementById('ov-note').textContent=b.dataset.code+' email';
+      document.getElementById('ov-copy').textContent='Chép nội dung';
+      ov.hidden=false; document.getElementById('ov-close').focus();
+    });
+  });
+  function close(){ov.hidden=true; if(last) last.focus();}
+  document.getElementById('ov-close').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov) close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden) close();});
+  document.getElementById('ov-copy').addEventListener('click',function(){
+    var t=document.getElementById('ov-note').textContent, btn=this;
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('ov-note'));var s=getSelection();s.removeAllRanges();s.addRange(r);}
+    try{navigator.clipboard.writeText(t).then(function(){btn.textContent='Đã chép';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+</body></html>
