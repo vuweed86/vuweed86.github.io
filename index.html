@@ -169,6 +169,12 @@ details p{animation:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes drop{from{opacity:.001;transform:rotate(5deg) translateY(30px)}to{opacity:1;transform:rotate(1.2deg) translateY(0)}}
 @keyframes draw{to{stroke-dashoffset:0}}
+.form-top{display:inline-flex;align-items:center;gap:.6rem;margin-top:2rem;padding:.85rem 1.4rem;border:1px solid var(--accent);border-radius:999px;background:var(--paper);color:var(--accent);text-decoration:none;font-weight:600;transition:background .3s,color .3s}
+.form-top span{transition:transform .3s}
+.form-top:hover{background:var(--accent);color:var(--paper-2)}
+.form-top:hover span{transform:translateX(4px)}
+nav a.nav-form{color:var(--accent);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.hero .form-top{animation:rise 1s cubic-bezier(.2,.8,.2,1) .62s both}}
 button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;transform-origin:50% 80%}
 @media (prefers-reduced-motion:no-preference){
   button.buy[data-code]{animation:wiggle 3.2s ease-in-out infinite}
@@ -189,6 +195,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       <a href="#lo-trinh">Lộ trình</a>
       <a href="#mentor">Mentor</a>
       <a href="https://www.tiktok.com/@theweedyguy" target="_blank" rel="noopener">TikTok</a>
+      <a class="nav-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfYZFdZxjWf_T8Uas5VOdSNa8feJfOj2OsUyZhz9hkHgGcjXA/viewform" target="_blank" rel="noopener">Đăng ký tư vấn</a>
     </nav>
   </div>
 </header>
@@ -204,6 +211,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       <p class="label">Embedded · Firmware · Tiếng Việt</p>
       <h1 style="margin-top:1.5rem"><span class="w" style="--i:0">Học</span> <span class="w" style="--i:1">nhúng</span> <em><span class="w" style="--i:2">chậm</span> <span class="w" style="--i:3">mà</span> <span class="w" style="--i:4">chắc</span></em>, <span class="w" style="--i:5">có</span> <span class="w" style="--i:6">người</span> <span class="w" style="--i:7">đi</span> <span class="w" style="--i:8">cùng.</span></h1>
       <p class="lead">Mình là một kỹ sư Nhúng, năm năm làm việc với STM32, ESP32, FreeRTOS, Linux và các hệ thống Nhúng, Cơ điện tử, Ô tô, IoT. Ở đây mình để lại những tài liệu, lộ trình và buổi mentor mà ngày xưa mình ước có người chỉ cho.</p>
+      <a class="form-top" href="https://docs.google.com/forms/d/e/1FAIpQLSfYZFdZxjWf_T8Uas5VOdSNa8feJfOj2OsUyZhz9hkHgGcjXA/viewform" target="_blank" rel="noopener">Để lại thông tin, mình liên hệ tư vấn miễn phí <span aria-hidden="true">→</span></a>
       <div class="acts">
         <a class="link" href="#tai-lieu">Xem tài liệu</a>
         <a class="link" href="#mentor">Tìm hiểu mentor 1:1</a>
