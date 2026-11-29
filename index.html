@@ -119,6 +119,8 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
 .panel{background:var(--paper-2);max-width:420px;width:100%;padding:2.25rem;display:flex;flex-direction:column;gap:1.25rem;max-height:90vh;overflow:auto}
 .panel h3{font-size:1.9rem}
 .qr{aspect-ratio:1;max-width:200px;width:100%;margin:.25rem auto;border:1px solid var(--hair);display:grid;place-items:center;text-align:center;color:var(--soft);font:italic 400 1rem/1.4 var(--f-display);padding:1.25rem}
+.qr.has-img{aspect-ratio:auto;max-width:260px;border:0;padding:0}
+.qr img{display:block;width:100%;height:auto;border-radius:12px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin:0}
 .kv dt{color:var(--soft)} .kv dd{margin:0;font-weight:600}
 .panel .small{color:var(--soft);font-size:.9rem}
@@ -173,7 +175,7 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
           <li class="item">
             <h3>40 câu phỏng vấn nhúng <span class="kind">PDF</span></h3>
             <p>Những câu intern và fresher hay gặp, kèm đáp án ngắn: Cortex-M, C, bộ nhớ, ngắt, UART, I2C, SPI và vài câu HR.</p>
-            <div class="side"><span class="price">99.000đ</span><button class="buy" data-code="VW02" data-name="40 câu phỏng vấn nhúng" data-price="99.000đ">Mua</button></div>
+            <div class="side"><span class="price">99.000đ</span><button class="buy" data-code="VW02" data-name="40 câu phỏng vấn nhúng" data-price="99.000đ" data-qr="qr-tpbank.jpg" data-note="40PV - Tên - Sđt" data-hint="Thay Tên và Sđt bằng tên và số điện thoại của bạn. Mình gửi tài liệu qua Zalo số đó trong vòng hai mươi bốn giờ.">Mua</button></div>
           </li>
           <li class="item">
             <h3>Planner &amp; Tracker <span class="kind">Excel</span></h3>
@@ -272,7 +274,7 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
       <dt>Số tiền</dt><dd id="ov-price"></dd>
       <dt>Nội dung</dt><dd id="ov-note"></dd>
     </dl>
-    <p class="small">Thay chữ "email" bằng email hoặc số Zalo của bạn. Link sẽ đến trong vòng hai mươi bốn giờ.</p>
+    <p class="small" id="ov-hint">Thay chữ "email" bằng email hoặc số Zalo của bạn. Link sẽ đến trong vòng hai mươi bốn giờ.</p>
     <div class="row">
       <button class="buy" id="ov-copy">Chép nội dung</button>
       <button class="buy" id="ov-close">Đóng</button>
@@ -288,8 +290,12 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
       last=b;
       document.getElementById('ov-title').textContent=b.dataset.name;
       document.getElementById('ov-price').textContent=b.dataset.price;
-      document.getElementById('ov-note').textContent=b.dataset.code+' email';
+      document.getElementById('ov-note').textContent=b.dataset.note||(b.dataset.code+' email');
+      document.getElementById('ov-hint').textContent=b.dataset.hint||'Thay chữ "email" bằng email hoặc số Zalo của bạn. Link sẽ đến trong vòng hai mươi bốn giờ.';
       document.getElementById('ov-copy').textContent='Chép nội dung';
+      var q=document.getElementById('qr');
+      if(b.dataset.qr){q.className='qr has-img';q.innerHTML='';var im=new Image();im.src=b.dataset.qr;im.alt='Mã VietQR TPBank để chuyển khoản';q.appendChild(im);}
+      else{q.className='qr';q.textContent='Tài liệu này sắp mở bán. Nhắn mình qua TikTok để giữ chỗ.';}
       ov.hidden=false; document.getElementById('ov-close').focus();
     });
   });
