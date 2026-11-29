@@ -175,7 +175,7 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
           <li class="item">
             <h3>40 câu phỏng vấn nhúng <span class="kind">PDF</span></h3>
             <p>Những câu intern và fresher hay gặp, kèm đáp án ngắn: Cortex-M, C, bộ nhớ, ngắt, UART, I2C, SPI và vài câu HR.</p>
-            <div class="side"><span class="price">99.000đ</span><button class="buy" data-code="VW02" data-name="40 câu phỏng vấn nhúng" data-price="99.000đ" data-qr="qr-tpbank.jpg">Mua</button></div>
+            <div class="side"><span class="price">99.000đ</span><button class="buy" data-code="VW02" data-name="40 câu phỏng vấn nhúng" data-price="99.000đ" data-qr="qr-tpbank.jpg" data-note="40PV - Tên - Sđt" data-hint="Thay Tên và Sđt bằng tên và số điện thoại của bạn. Mình gửi tài liệu qua Zalo số đó trong vòng hai mươi bốn giờ.">Mua</button></div>
           </li>
           <li class="item">
             <h3>Planner &amp; Tracker <span class="kind">Excel</span></h3>
@@ -274,7 +274,7 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
       <dt>Số tiền</dt><dd id="ov-price"></dd>
       <dt>Nội dung</dt><dd id="ov-note"></dd>
     </dl>
-    <p class="small">Thay chữ "email" bằng email hoặc số Zalo của bạn. Link sẽ đến trong vòng hai mươi bốn giờ.</p>
+    <p class="small" id="ov-hint">Thay chữ "email" bằng email hoặc số Zalo của bạn. Link sẽ đến trong vòng hai mươi bốn giờ.</p>
     <div class="row">
       <button class="buy" id="ov-copy">Chép nội dung</button>
       <button class="buy" id="ov-close">Đóng</button>
@@ -290,7 +290,8 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
       last=b;
       document.getElementById('ov-title').textContent=b.dataset.name;
       document.getElementById('ov-price').textContent=b.dataset.price;
-      document.getElementById('ov-note').textContent=b.dataset.code+' email';
+      document.getElementById('ov-note').textContent=b.dataset.note||(b.dataset.code+' email');
+      document.getElementById('ov-hint').textContent=b.dataset.hint||'Thay chữ "email" bằng email hoặc số Zalo của bạn. Link sẽ đến trong vòng hai mươi bốn giờ.';
       document.getElementById('ov-copy').textContent='Chép nội dung';
       var q=document.getElementById('qr');
       if(b.dataset.qr){q.className='qr has-img';q.innerHTML='';var im=new Image();im.src=b.dataset.qr;im.alt='Mã VietQR TPBank để chuyển khoản';q.appendChild(im);}
