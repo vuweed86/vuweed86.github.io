@@ -355,7 +355,7 @@ details p{animation:none}
       document.getElementById('ov-price').textContent=b.dataset.price;
       document.getElementById('ov-fields').hidden=!sell;
       document.getElementById('ov-note').textContent=sell?'':(b.dataset.code+' - Tên - SĐT');
-      document.getElementById('ov-hint').textContent=sell?'Điền họ tên và email hoặc số điện thoại, bấm Chép nội dung. Quét mã, nhập số tiền '+b.dataset.price+' rồi dán nội dung vào ô lời nhắn. Mình gửi tài liệu trong vòng hai mươi bốn giờ.':'';
+      document.getElementById('ov-hint').textContent=sell?'Điền họ tên và email hoặc số điện thoại, bấm Chép nội dung. Quét mã, nhập số tiền '+b.dataset.price+' rồi dán nội dung vào ô lời nhắn. Mình gửi tài liệu qua email hoặc SĐT Zalo trong vòng 24 giờ.':'';
       document.getElementById('ov-copy').textContent='Chép nội dung';
       render();
       ov.hidden=false; (sell?nameI:document.getElementById('ov-close')).focus();
