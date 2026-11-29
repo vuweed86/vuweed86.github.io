@@ -119,8 +119,8 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
 .panel{background:var(--paper-2);max-width:420px;width:100%;padding:2.25rem;display:flex;flex-direction:column;gap:1.25rem;max-height:90vh;overflow:auto}
 .panel h3{font-size:1.9rem}
 .qr{aspect-ratio:1;max-width:200px;width:100%;margin:.25rem auto;border:1px solid var(--hair);display:grid;place-items:center;text-align:center;color:var(--soft);font:italic 400 1rem/1.4 var(--f-display);padding:1.25rem}
-.qr.has-img{max-width:240px;background:#fff;border:0;padding:0;border-radius:10px}
-.qr svg{display:block;width:100%;height:auto}
+.qr.has-img{aspect-ratio:auto;max-width:260px;border:0;padding:0}
+.qr img{display:block;width:100%;height:auto;border-radius:12px}
 .bank{text-align:center;font-size:.9rem;color:var(--soft);margin-top:-.25rem}
 .bank b{color:var(--ink);font-weight:600}
 .fields{display:grid;gap:.35rem}
@@ -317,13 +317,12 @@ details p{animation:none}
     <p class="label">Đơn hàng</p>
     <h3 id="ov-title">Tài liệu</h3>
     <div class="fields" id="ov-fields">
-      <label for="ov-name">Tên của bạn</label>
+      <label for="ov-name">Họ tên</label>
       <input id="ov-name" autocomplete="name" placeholder="Nguyễn Văn An">
-      <label for="ov-phone">Số điện thoại (Zalo)</label>
-      <input id="ov-phone" inputmode="tel" autocomplete="tel" placeholder="0912345678">
+      <label for="ov-phone">Email hoặc số điện thoại</label>
+      <input id="ov-phone" inputmode="email" autocomplete="email" placeholder="an@gmail.com hoặc 0912345678">
     </div>
     <div class="qr" id="qr">Mã VietQR sẽ nằm ở đây</div>
-    <p class="bank" id="ov-bank" hidden>TPBank · <b>HA LUC MINH VU</b> · 0774 2011 301</p>
     <dl class="kv">
       <dt>Số tiền</dt><dd id="ov-price"></dd>
       <dt>Nội dung</dt><dd id="ov-note"></dd>
@@ -336,41 +335,18 @@ details p{animation:none}
   </div>
 </div>
 
-<script src="qrcode.js"></script>
 <script>
 (function(){
-  /* VietQR (EMVCo) động: lấy đúng các trường từ mã QR TPBank gốc, thêm số tiền (tag 54) và nội dung (tag 62/08). */
-  var BANK={head:'000201010212',t15:'3970070400520446000007742011301',
-    t38:'0010A000000727012400069704230110vuweed86200208QRIBFTTA',
-    tail:'5204513753037045802VN5914HA LUC MINH VU6006Ha Noi',t87:'8707CLASSIC'};
-  function tlv(t,v){return t+String(v.length).padStart(2,'0')+v;}
-  function crc16(str){var c=0xFFFF;for(var i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(var k=0;k<8;k++){c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}}return c.toString(16).toUpperCase().padStart(4,'0');}
-  function ascii(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().toUpperCase();}
-  function payload(amount,note){
-    var s=BANK.head+tlv('15',BANK.t15)+tlv('38',BANK.t38);
-    s=s+BANK.tail.slice(0,8)+BANK.tail.slice(8,15)+tlv('54',String(amount))+BANK.tail.slice(15)+tlv('62',tlv('08',note))+BANK.t87+'6304';
-    return s+crc16(s);
-  }
   var ov=document.getElementById('ov'),last=null,cur=null;
   var nameI=document.getElementById('ov-name'),phoneI=document.getElementById('ov-phone');
-  function noteFor(){
-    var pre=cur.dataset.prefix, n=ascii(nameI.value), ph=phoneI.value.replace(/\D/g,'');
-    var shown=pre+' - '+(nameI.value.trim()||'Tên')+' - '+(ph||'SĐT');
-    var room=25-pre.length-ph.length-2; if(room<0) room=0;
-    var bank=(pre+' '+n.slice(0,room).trim()+' '+ph).replace(/\s+/g,' ').trim();
-    return {shown:shown,bank:bank};
-  }
   function render(){
     var q=document.getElementById('qr');
     if(!cur.dataset.amount){q.className='qr';q.textContent='Tài liệu này sắp mở bán. Nhắn mình qua TikTok để giữ chỗ.';return;}
-    var n=noteFor(); document.getElementById('ov-note').textContent=n.shown;
-    if(typeof qrcode!=='function'){q.className='qr';q.textContent='Không tải được mã QR. Bạn chuyển khoản tới TPBank 0774 2011 301 (HA LUC MINH VU) nhé.';return;}
-    var qr=qrcode(0,'M'); qr.addData(payload(cur.dataset.amount,n.bank)); qr.make();
-    q.className='qr has-img'; q.innerHTML=qr.createSvgTag(6,8);
-    var svg=q.querySelector('svg'); if(svg){svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('role','img');svg.setAttribute('aria-label','Mã VietQR TPBank, số tiền '+cur.dataset.price);}
+    document.getElementById('ov-note').textContent=cur.dataset.prefix+' - '+(nameI.value.trim()||'Họ Tên')+' - '+(phoneI.value.trim()||'Email/SĐT');
+    if(!q.querySelector('img')){q.className='qr has-img';q.innerHTML='';var im=new Image();im.src='qr-tpbank.jpg';im.alt='Mã VietQR TPBank, chủ tài khoản HA LUC MINH VU';q.appendChild(im);}
   }
-  nameI.addEventListener('input',function(){if(cur) render();});
-  phoneI.addEventListener('input',function(){if(cur) render();});
+  nameI.addEventListener('input',function(){if(cur){render();document.getElementById('ov-copy').textContent='Chép nội dung';}});
+  phoneI.addEventListener('input',function(){if(cur){render();document.getElementById('ov-copy').textContent='Chép nội dung';}});
   document.querySelectorAll('[data-code]').forEach(function(b){
     b.addEventListener('click',function(){
       last=b; cur=b;
@@ -378,9 +354,8 @@ details p{animation:none}
       document.getElementById('ov-title').textContent=b.dataset.name;
       document.getElementById('ov-price').textContent=b.dataset.price;
       document.getElementById('ov-fields').hidden=!sell;
-      document.getElementById('ov-bank').hidden=!sell;
       document.getElementById('ov-note').textContent=sell?'':(b.dataset.code+' - Tên - SĐT');
-      document.getElementById('ov-hint').textContent=sell?'Điền tên và số điện thoại, mã QR tự cập nhật số tiền và nội dung. Mình gửi tài liệu qua Zalo số đó trong vòng hai mươi bốn giờ.':'';
+      document.getElementById('ov-hint').textContent=sell?'Điền họ tên và email hoặc số điện thoại, bấm Chép nội dung. Quét mã, nhập số tiền '+b.dataset.price+' rồi dán nội dung vào ô lời nhắn. Mình gửi tài liệu trong vòng hai mươi bốn giờ.':'';
       document.getElementById('ov-copy').textContent='Chép nội dung';
       render();
       ov.hidden=false; (sell?nameI:document.getElementById('ov-close')).focus();
@@ -395,7 +370,6 @@ details p{animation:none}
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('ov-note'));var s=getSelection();s.removeAllRanges();s.addRange(r);}
     try{navigator.clipboard.writeText(t).then(function(){btn.textContent='Đã chép';},sel);}catch(e){sel();}
   });
-  window.__vuweedPayload=payload;
 })();
 </script>
 </body></html>
