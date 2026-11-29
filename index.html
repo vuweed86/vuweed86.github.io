@@ -217,7 +217,7 @@ details p{animation:none}
           <li class="item reveal">
             <h3>Embedded Roadmap <span class="kind">Notion</span></h3>
             <p>Lộ trình sáu tháng từ con số không đến lúc đi phỏng vấn fresher. Có bảng tick theo tuần, kho dự án thực hành và mẫu tự review mỗi Chủ nhật.</p>
-            <div class="side"><span class="price">199.000đ</span><button class="buy" data-code="VW01" data-name="Embedded Roadmap" data-price="199.000đ">Mua</button></div>
+            <div class="side"><span class="price">199.000đ</span><button class="buy" data-code="VW01" data-name="Embedded Roadmap" data-price="199.000đ" data-amount="199000" data-prefix="RM">Mua</button></div>
           </li>
           <li class="item reveal">
             <h3>40 câu phỏng vấn nhúng <span class="kind">PDF</span></h3>
@@ -227,7 +227,7 @@ details p{animation:none}
           <li class="item reveal">
             <h3>Planner &amp; Tracker <span class="kind">Excel</span></h3>
             <p>Theo dõi giờ học, tiến độ từng chủ đề và danh sách nơi đã nộp CV thực tập, trong một file.</p>
-            <div class="side"><span class="price">39.000đ</span><button class="buy" data-code="VW03" data-name="Planner & Tracker" data-price="39.000đ">Mua</button></div>
+            <div class="side"><span class="price">39.000đ</span><button class="buy" data-code="VW03" data-name="Planner & Tracker" data-price="39.000đ" data-amount="39000" data-prefix="PL">Mua</button></div>
           </li>
         </ul>
         <p class="combo">Lấy cả ba với giá 249.000đ. <button class="buy" data-code="VW00" data-name="Trọn bộ ba tài liệu" data-price="249.000đ">Mua trọn bộ</button></p>
@@ -355,7 +355,7 @@ details p{animation:none}
       document.getElementById('ov-price').textContent=b.dataset.price;
       document.getElementById('ov-fields').hidden=!sell;
       document.getElementById('ov-note').textContent=sell?'':(b.dataset.code+' - Tên - SĐT');
-      document.getElementById('ov-hint').textContent=sell?'Điền họ tên và email hoặc số điện thoại, bấm Chép nội dung. Quét mã, nhập số tiền '+b.dataset.price+' rồi dán nội dung vào ô lời nhắn. Mình gửi tài liệu trong vòng hai mươi bốn giờ.':'';
+      document.getElementById('ov-hint').textContent=sell?'Điền họ tên và email hoặc số điện thoại, bấm Chép nội dung. Quét mã, nhập số tiền '+b.dataset.price+' rồi dán nội dung vào ô lời nhắn. Mình gửi tài liệu qua email hoặc SĐT Zalo trong vòng 24 giờ.':'';
       document.getElementById('ov-copy').textContent='Chép nội dung';
       render();
       ov.hidden=false; (sell?nameI:document.getElementById('ov-close')).focus();
