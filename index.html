@@ -169,6 +169,15 @@ details p{animation:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes drop{from{opacity:.001;transform:rotate(5deg) translateY(30px)}to{opacity:1;transform:rotate(1.2deg) translateY(0)}}
 @keyframes draw{to{stroke-dashoffset:0}}
+button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;transform-origin:50% 80%}
+@media (prefers-reduced-motion:no-preference){
+  button.buy[data-code]{animation:wiggle 3.2s ease-in-out infinite}
+  .item:nth-child(2) button.buy[data-code]{animation-delay:.4s}
+  .item:nth-child(3) button.buy[data-code]{animation-delay:.8s}
+  .combo button.buy[data-code]{animation-delay:1.2s}
+  button.buy[data-code]:hover,button.buy[data-code]:focus-visible{animation-play-state:paused}
+}
+@keyframes wiggle{0%,72%,100%{transform:rotate(0) scale(1)}76%{transform:rotate(-7deg) scale(1.08)}80%{transform:rotate(6deg) scale(1.08)}84%{transform:rotate(-4deg) scale(1.05)}88%{transform:rotate(2deg) scale(1.02)}92%{transform:rotate(0) scale(1)}}
 </style>
 </head><body>
 
@@ -230,7 +239,7 @@ details p{animation:none}
             <div class="side"><span class="price">39.000đ</span><button class="buy" data-code="VW03" data-name="Planner & Tracker" data-price="39.000đ" data-amount="39000" data-prefix="PL">Mua</button></div>
           </li>
         </ul>
-        <p class="combo">Lấy cả ba với giá 249.000đ. <button class="buy" data-code="VW00" data-name="Trọn bộ ba tài liệu" data-price="249.000đ">Mua trọn bộ</button></p>
+        <p class="combo">Lấy cả ba với giá 249.000đ. <button class="buy" data-code="VW00" data-name="Trọn bộ ba tài liệu" data-price="249.000đ" data-amount="249000" data-prefix="TB">Mua trọn bộ</button></p>
       </div>
     </div>
   </section>
