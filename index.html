@@ -205,8 +205,8 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       <a href="#tai-lieu">Tài liệu</a>
       <a href="#lo-trinh">Lộ trình</a>
       <a href="#mentor">Mentor</a>
-      <a href="https://www.tiktok.com/@theweedyguy" target="_blank" rel="noopener">TikTok</a>
-      <a class="nav-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfYZFdZxjWf_T8Uas5VOdSNa8feJfOj2OsUyZhz9hkHgGcjXA/viewform" target="_blank" rel="noopener">Đăng ký tư vấn</a>
+      <a href="https://www.tiktok.com/@theweedyguy" target="_blank" rel="noopener" data-dem="link-tiktok-menu">TikTok</a>
+      <a class="nav-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfYZFdZxjWf_T8Uas5VOdSNa8feJfOj2OsUyZhz9hkHgGcjXA/viewform" target="_blank" rel="noopener" data-dem="link-form-tu-van-menu">Đăng ký tư vấn</a>
     </nav>
   </div>
 </header>
@@ -222,7 +222,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       <p class="label">Embedded · Firmware · Tiếng Việt</p>
       <h1 style="margin-top:1.5rem"><span class="w" style="--i:0">Học</span> <span class="w" style="--i:1">nhúng</span> <em><span class="w" style="--i:2">chậm</span> <span class="w" style="--i:3">mà</span> <span class="w" style="--i:4">chắc</span></em>, <span class="w" style="--i:5">có</span> <span class="w" style="--i:6">người</span> <span class="w" style="--i:7">đi</span> <span class="w" style="--i:8">cùng.</span></h1>
       <p class="lead">Mình là một kỹ sư Nhúng, năm năm làm việc với STM32, ESP32, FreeRTOS, Linux và các hệ thống Nhúng, Cơ điện tử, Ô tô, IoT. Ở đây mình để lại những tài liệu, lộ trình và buổi mentor mà ngày xưa mình ước có người chỉ cho.</p>
-      <a class="form-top" href="https://docs.google.com/forms/d/e/1FAIpQLSfYZFdZxjWf_T8Uas5VOdSNa8feJfOj2OsUyZhz9hkHgGcjXA/viewform" target="_blank" rel="noopener">Để lại thông tin, mình liên hệ tư vấn miễn phí <span aria-hidden="true">→</span></a>
+      <a class="form-top" href="https://docs.google.com/forms/d/e/1FAIpQLSfYZFdZxjWf_T8Uas5VOdSNa8feJfOj2OsUyZhz9hkHgGcjXA/viewform" target="_blank" rel="noopener" data-dem="link-form-tu-van-dau-trang">Để lại thông tin, mình liên hệ tư vấn miễn phí <span aria-hidden="true">→</span></a>
       <div class="acts">
         <a class="link" href="#tai-lieu">Xem tài liệu</a>
         <a class="link" href="#mentor">Tìm hiểu mentor 1:1</a>
@@ -303,7 +303,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
           <div><b>Số lượng</b>Mỗi tháng mình chỉ nhận ba đến bốn bạn để có thời gian đọc bài kỹ.</div>
           <div><b>Học phí</b>Từ 2,5 đến 4 triệu tuỳ lộ trình. Bạn điền form trước, mình đọc rồi báo giá cụ thể.</div>
         </div>
-        <a class="form-cta" href="https://docs.google.com/forms/d/1plN9dAdzoc4i3kBCdUIHrQ_3iIMOQ8Or2cHwGcbkTuo/viewform" target="_blank" rel="noopener">Điền form để mình gợi ý lộ trình phù hợp cho bạn!</a>
+        <a class="form-cta" href="https://docs.google.com/forms/d/1plN9dAdzoc4i3kBCdUIHrQ_3iIMOQ8Or2cHwGcbkTuo/viewform" target="_blank" rel="noopener" data-dem="link-form-mentor">Điền form để mình gợi ý lộ trình phù hợp cho bạn!</a>
       </div>
     </div>
   </section>
@@ -337,7 +337,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
 <footer>
   <div class="wrap">
     <span class="sign">VUWEED</span>
-    <span>Nội dung nhúng bằng tiếng Việt · <a class="link" href="https://www.tiktok.com/@theweedyguy" target="_blank" rel="noopener">TikTok @theweedyguy</a></span>
+    <span>Nội dung nhúng bằng tiếng Việt · <a class="link" href="https://www.tiktok.com/@theweedyguy" target="_blank" rel="noopener" data-dem="link-tiktok-cuoi-trang">TikTok @theweedyguy</a></span>
   </div>
 </footer>
 
@@ -419,6 +419,21 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
     var t=document.getElementById('ov-note').textContent, btn=this;
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('ov-note'));var s=getSelection();s.removeAllRanges();s.addRange(r);}
     try{navigator.clipboard.writeText(t).then(function(){btn.textContent='Đã chép';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+<script>
+/* Bộ đếm không cần tài khoản (abacus.jasoncameron.dev). Xem số liệu ở /thong-ke.html.
+   Đếm: lượt xem trang, lượt bấm link có data-dem, nút Mua, nút Chép nội dung. */
+(function(){
+  var NS='vuweed86-github-io';
+  function dem(k){try{fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+k,{mode:'no-cors',keepalive:true});}catch(e){}}
+  try{if(!sessionStorage.getItem('dem-xem')){sessionStorage.setItem('dem-xem','1');dem('xem-trang');}}catch(e){dem('xem-trang');}
+  document.querySelectorAll('[data-dem]').forEach(function(a){a.addEventListener('click',function(){dem(a.dataset.dem);});});
+  document.querySelectorAll('button.buy[data-code]').forEach(function(b){b.addEventListener('click',function(){dem('mua-'+b.dataset.code);});});
+  document.getElementById('ov-copy').addEventListener('click',function(){
+    var c=(document.getElementById('ov-note').textContent.split(' - ')[0]||'').trim();
+    if(c) dem('chep-'+c);
   });
 })();
 </script>
