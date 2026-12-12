@@ -90,6 +90,8 @@ blockquote{margin:2.5rem 0 0;font:italic 400 clamp(1.5rem,2.8vw,2.1rem)/1.35 var
 .sessions dt{font:italic 400 1.15rem var(--f-display);color:var(--soft)}
 .sessions dd span{display:block;color:var(--soft);font-size:.93rem}
 @media (max-width:480px){.sessions{grid-template-columns:5.5rem 1fr}}
+.sample-link{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--hair)}
+.sample-link:hover{color:var(--accent);border-color:var(--accent)}
 .terms{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;color:var(--soft);font-size:.96rem}
 .terms b{display:block;font-weight:600;color:var(--ink);margin-bottom:.3rem;font-size:.85rem;letter-spacing:.06em}
 @media (max-width:560px){.terms{grid-template-columns:1fr}}
@@ -287,19 +289,20 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       <div>
         <h2 class="reveal">Một tháng, một người kèm.</h2>
         <blockquote class="reveal">Mình không giảng bài. Mình định hướng, đọc code, góp ý và gỡ rối cùng bạn. Phần làm là của bạn.</blockquote>
-        <p class="example-note reveal">Đây chỉ là lộ trình ví dụ. Bạn sẽ được lên lộ trình riêng sau khi điền form khảo sát bên dưới.</p>
+        <p class="example-note reveal">Lộ trình mẫu của một bạn học viên thật, đã ẩn thông tin cá nhân. Bạn sẽ được lên lộ trình riêng sau khi điền form khảo sát bên dưới.</p>
         <dl class="sessions">
-          <dt>Trước tiên</dt><dd>Form khảo sát và một cuộc gọi mười lăm phút<span>để hiểu bạn đang ở đâu</span></dd>
-          <dt>Buổi một</dt><dd>Bản đồ ngành nhúng<span>lộ trình ba đến sáu tháng của riêng bạn</span></dd>
-          <dt>Buổi hai</dt><dd>C cho vi điều khiển, đọc datasheet<span>chốt đề tài project</span></dd>
-          <dt>Buổi ba</dt><dd>Ngoại vi và debug bằng logic analyzer<span>project chạy được phần lõi</span></dd>
-          <dt>Buổi bốn</dt><dd>Git, README và video demo<span>repo GitHub công khai</span></dd>
-          <dt>Buổi năm</dt><dd>CV một trang và cách xin thực tập<span>danh sách mười lăm nơi để nộp</span></dd>
-          <dt>Buổi sáu</dt><dd>Phỏng vấn thử<span>có chấm điểm và kế hoạch ba mươi ngày tiếp theo</span></dd>
+          <dt>Trước tiên</dt><dd>Cuộc gọi mười lăm phút<span>chốt lịch, giờ tự học mỗi tuần, đồ cần mua</span></dd>
+          <dt>Buổi một</dt><dd>Định hướng nghề nhúng ô tô và review repo<span>lộ trình sáu tháng và năm điểm cần sửa trong code</span></dd>
+          <dt>Buổi hai</dt><dd>Con trỏ: mảng, struct, con trỏ hàm<span>viết lại máy trạng thái chống dội nút bằng bảng con trỏ hàm</span></dd>
+          <dt>Buổi ba</dt><dd>Driver UART bằng ngắt hoặc DMA<span>ring buffer và CLI điều khiển LED chạy trên board</span></dd>
+          <dt>Buổi bốn</dt><dd>Tổng quan nhúng ô tô<span>ECU, các mảng trong xe, V-model, tóm tắt một trang</span></dd>
+          <dt>Buổi năm</dt><dd>Code review toàn repo và CV hướng automotive<span>README có sơ đồ khối, video demo, CV đạt 7/8 tiêu chí</span></dd>
+          <dt>Buổi sáu</dt><dd>Phỏng vấn thử fresher ô tô<span>chấm điểm, mục tiêu từ 20/30, kế hoạch mười hai tuần tiếp theo</span></dd>
         </dl>
+        <a class="sample-link" href="lo-trinh-mau.html">Xem lộ trình mẫu đầy đủ →</a>
         <div class="terms reveal">
           <div><b>Hình thức</b>Online qua Google Meet hoặc Zoom, chia sẻ màn hình và camera soi board. Bạn không cần bật cam.</div>
-          <div><b>Thời lượng</b>Sáu buổi, mỗi buổi chín mươi đến một trăm hai mươi phút, giờ theo lịch của bạn.</div>
+          <div><b>Thời lượng</b>Sáu buổi, mỗi buổi sáu mươi đến chín mươi phút, giờ theo lịch của bạn.</div>
           <div><b>Số lượng</b>Mỗi tháng mình chỉ nhận ba đến bốn bạn để có thời gian đọc bài kỹ.</div>
           <div><b>Học phí</b>Từ 2,5 đến 4 triệu tuỳ lộ trình. Bạn điền form trước, mình đọc rồi báo giá cụ thể.</div>
         </div>

@@ -1,0 +1,93 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lộ trình mentor mẫu · VUWEED</title>
+<meta name="description" content="Lộ trình mentor 1:1 một tháng của một học viên thật, đã ẩn thông tin cá nhân.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;600&display=swap">
+<style>
+:root{--paper:#f2ece2;--paper-2:#f8f4ee;--ink:#2b2621;--soft:#7d746a;--hair:#ddd3c5;--accent:#1800ad;
+--f-display:"Cormorant Garamond","Garamond","Times New Roman",serif;--f-body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:300 17px/1.8 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:46rem;margin:0 auto;padding:3.5rem 1.4rem 5rem}
+a{color:inherit}
+.back{font-size:.9rem;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--hair)}
+.back:hover{color:var(--accent);border-color:var(--accent)}
+.label{margin-top:3rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+h1{font:400 clamp(2.2rem,6vw,3.2rem)/1.15 var(--f-display);margin-top:.6rem}
+.note{margin-top:1rem;font:italic 400 1.2rem/1.5 var(--f-display);color:var(--soft)}
+.facts{margin-top:2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2.5rem;color:var(--soft);font-size:.95rem}
+.facts b{display:block;font-weight:600;color:var(--ink);font-size:.82rem;letter-spacing:.06em;margin-bottom:.2rem}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+h2{font:400 1.8rem/1.2 var(--f-display);margin-top:3.5rem}
+.session{border-top:1px solid var(--hair);padding:1.4rem 0;display:grid;grid-template-columns:6.5rem 1fr;gap:.2rem 1rem}
+.session .n{font:italic 400 1.15rem var(--f-display);color:var(--soft)}
+.session h3{font:400 1.3rem/1.35 var(--f-display)}
+.session dl{grid-column:2;display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem 1rem;margin-top:.6rem;font-size:.94rem}
+.session dt{color:var(--soft)}
+.session dd{color:var(--ink)}
+@media(max-width:560px){.session{grid-template-columns:1fr}.session dl{grid-column:1;grid-template-columns:1fr}.session dt{margin-top:.4rem;font-size:.82rem;letter-spacing:.04em}}
+table{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.8rem .6rem .8rem 0;border-top:1px solid var(--hair)}
+th{font-weight:600;font-size:.8rem;letter-spacing:.06em;color:var(--soft)}
+td:first-child{font:italic 400 1.05rem var(--f-display);color:var(--accent);width:2.6rem}
+@media(max-width:560px){thead{display:none}tr{display:block;border-top:1px solid var(--hair);padding:.7rem 0}td{display:block;border:0;padding:.1rem 0}td:first-child{width:auto}td[data-k]::before{content:attr(data-k)": ";color:var(--soft)}}
+.cta{margin-top:3.5rem;display:inline-block;font:400 1.5rem var(--f-display);text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent);padding-bottom:4px}
+.small{margin-top:1rem;color:var(--soft);font-size:.9rem}
+</style></head><body>
+<div class="wrap">
+<a class="back" href="./#mentor">← Về trang chính</a>
+<p class="label">Mentor 1:1 · Lộ trình mẫu</p>
+<h1>Một tháng hướng nhúng ô tô.</h1>
+<p class="note">Lộ trình của một bạn học viên thật, đã ẩn thông tin cá nhân. Lộ trình của bạn sẽ khác, vì mình lên riêng sau khi đọc form khảo sát.</p>
+<div class="facts">
+<div><b>Học viên</b>Sinh viên năm ba, muốn theo nhúng ô tô, đã tự viết vài driver STM32 bằng thanh ghi.</div>
+<div><b>Mục tiêu tháng</b>Repo driver + FSM + UART CLI trên GitHub, hiểu tổng quan nhúng ô tô, CV hướng automotive.</div>
+<div><b>Hình thức</b>1:1 online qua Google Meet, sáu buổi, mỗi buổi 60 đến 90 phút, lịch chốt qua tin nhắn.</div>
+<div><b>Cách làm</b>Mentor định hướng, review và gỡ rối. Bài tự làm là của bạn, mỗi buổi có đầu ra đo được.</div>
+</div>
+
+<h2>Lịch sáu buổi</h2>
+<div class="session"><span class="n">Trước tiên</span><h3>Gọi mười lăm phút, chuẩn bị</h3><dl>
+<dt>Mentor cùng làm</dt><dd>Chốt lịch sáu buổi, số giờ tự học mỗi tuần, quy ước dùng AI khi học</dd>
+<dt>Bạn tự làm</dt><dd>Mua kit STM32 và USB-UART (nên có thêm logic analyzer, đồng hồ VOM)</dd>
+<dt>Đầu ra</dt><dd>Lịch đã chốt, đủ phần cứng</dd></dl></div>
+<div class="session"><span class="n">Buổi một</span><h3>Định hướng nghề nhúng ô tô và review repo</h3><dl>
+<dt>Mentor cùng làm</dt><dd>ECU là gì, công ty ô tô tuyển fresher và hỏi gì, đọc code repo hiện tại qua chia sẻ màn hình</dd>
+<dt>Bạn tự làm</dt><dd>Viết lộ trình sáu tháng, sửa hai điểm review đầu tiên, tự trả lời các câu kiến thức còn hổng</dd>
+<dt>Đầu ra</dt><dd>ROADMAP.md và danh sách năm điểm cần sửa</dd></dl></div>
+<div class="session"><span class="n">Buổi hai</span><h3>Con trỏ: mảng, struct, con trỏ hàm</h3><dl>
+<dt>Mentor cùng làm</dt><dd>Duyệt và truyền mảng bằng con trỏ, truyền struct bằng con trỏ, const, con trỏ hàm và callback, bảng con trỏ hàm cho máy trạng thái</dd>
+<dt>Bạn tự làm</dt><dd>Năm bài con trỏ, viết lại FSM chống dội nút bằng bảng con trỏ hàm, thêm hàm đăng ký callback cho sự kiện nút bấm</dd>
+<dt>Đầu ra</dt><dd>FSM mới chạy đúng trên board, 5/5 bài có lời giải tự viết</dd></dl></div>
+<div class="session"><span class="n">Buổi ba</span><h3>Driver UART bằng ngắt hoặc DMA</h3><dl>
+<dt>Mentor cùng làm</dt><dd>Thiết kế driver UART ba lớp</dd>
+<dt>Bạn tự làm</dt><dd>RX bằng ngắt, ring buffer, CLI điều khiển LED</dd>
+<dt>Đầu ra</dt><dd>CLI led on/off/status chạy trên board</dd></dl></div>
+<div class="session"><span class="n">Buổi bốn</span><h3>Tổng quan nhúng ô tô</h3><dl>
+<dt>Mentor cùng làm</dt><dd>Nhúng ô tô là gì, ECU là gì; các mảng trong xe: powertrain, chassis, body, ADAS, infotainment; quy trình V-model; nhắc tên để biết: CAN/LIN/Ethernet, AUTOSAR, UDS, MISRA</dd>
+<dt>Bạn tự làm</dt><dd>Một trang tóm tắt bằng lời của mình; chọn một ECU (ví dụ ABS, điều khiển đèn) và ghi nó đọc gì, điều khiển gì</dd>
+<dt>Đầu ra</dt><dd>Bản tóm tắt một trang, mô tả một ECU</dd></dl></div>
+<div class="session"><span class="n">Buổi năm</span><h3>Code review và CV hướng automotive</h3><dl>
+<dt>Mentor cùng làm</dt><dd>Review toàn repo: đặt tên, chia lớp, xử lý ngắt, số magic, comment. Khung CV một trang: driver, FSM, UART CLI lên đầu, mỗi gạch đầu dòng có con số</dd>
+<dt>Bạn tự làm</dt><dd>Sửa code theo góp ý, README có sơ đồ khối và cách build, video demo sáu mươi giây, CV bản một</dd>
+<dt>Đầu ra</dt><dd>Repo sửa hết điểm review, README đạt checklist, CV đạt từ 7/8 tiêu chí</dd></dl></div>
+<div class="session"><span class="n">Buổi sáu</span><h3>Phỏng vấn thử fresher ô tô</h3><dl>
+<dt>Mentor cùng làm</dt><dd>Mock bốn mươi lăm phút: C, MCU, CAN, tổng quan ô tô, project; chấm theo phiếu; kế hoạch mười hai tuần</dd>
+<dt>Bạn tự làm</dt><dd>Tự chấm lại kỹ năng</dd>
+<dt>Đầu ra</dt><dd>Điểm mock từ 20/30, kế hoạch mười hai tuần</dd></dl></div>
+
+<h2>Đầu ra cuối tháng</h2>
+<table><thead><tr><th></th><th>Đầu ra</th><th>Tiêu chí đạt</th><th>Bằng chứng</th></tr></thead><tbody>
+<tr><td>D1</td><td>Lộ trình cá nhân</td><td data-k="Đạt khi">Sáu mốc tháng, mỗi mốc một bằng chứng; sửa năm điểm review repo</td><td data-k="Bằng chứng">ROADMAP.md, danh sách điểm sửa</td></tr>
+<tr><td>D2</td><td>C và con trỏ</td><td data-k="Đạt khi">5/5 bài con trỏ, FSM dùng bảng con trỏ hàm chạy đúng</td><td data-k="Bằng chứng">Bài làm và code FSM trong repo</td></tr>
+<tr><td>D3</td><td>Driver UART</td><td data-k="Đạt khi">RX bằng ngắt + ring buffer, CLI chạy đúng trên board</td><td data-k="Bằng chứng">Code, video hoặc ảnh terminal</td></tr>
+<tr><td>D4</td><td>Tổng quan nhúng ô tô</td><td data-k="Đạt khi">Tóm tắt một trang và mô tả một ECU</td><td data-k="Bằng chứng">File tóm tắt</td></tr>
+<tr><td>D5</td><td>Code review và CV</td><td data-k="Đạt khi">Sửa hết điểm review, README đạt checklist, video demo, CV từ 7/8</td><td data-k="Bằng chứng">Link repo, CV PDF</td></tr>
+<tr><td>D6</td><td>Phỏng vấn thử</td><td data-k="Đạt khi">Từ 20/30 điểm</td><td data-k="Bằng chứng">Phiếu chấm</td></tr>
+</tbody></table>
+
+<a class="cta" href="https://docs.google.com/forms/d/1plN9dAdzoc4i3kBCdUIHrQ_3iIMOQ8Or2cHwGcbkTuo/viewform" target="_blank" rel="noopener">Điền form để mình lên lộ trình cho bạn</a>
+<p class="small">Học phí từ 2,5 đến 4 triệu tuỳ lộ trình. Mình đọc form rồi báo giá cụ thể.</p>
+</div>
+</body></html>
