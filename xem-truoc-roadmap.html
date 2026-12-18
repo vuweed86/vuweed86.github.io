@@ -1,0 +1,126 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xem trước: Embedded Roadmap 6 tháng · VUWEED</title>
+<meta name="description" content="Xem trước Embedded Roadmap 6 tháng trên Notion: 8 tuần nền tảng C và 3 nhánh Bare-metal, Automotive, Embedded Linux.">
+<meta property="og:image" content="https://vuweed86.github.io/assets/notion/cover-tron-bo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;600&display=swap">
+<style>
+:root{--paper:#ffffff;--ink:#2b2621;--soft:#7d746a;--hair:#e6e2dc;--accent:#1800ad;
+--f-display:"Cormorant Garamond","Garamond","Times New Roman",serif;--f-body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:300 17px/1.8 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:46rem;margin:0 auto;padding:3.5rem 1.4rem 5rem}
+.back{font-size:.9rem;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--hair)}
+.back:hover{color:var(--accent);border-color:var(--accent)}
+.label{margin-top:3rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+h1{font:400 clamp(2.2rem,6vw,3.2rem)/1.15 var(--f-display);margin-top:.6rem}
+.note{margin-top:1rem;font:italic 400 1.2rem/1.5 var(--f-display);color:var(--soft)}
+.page{margin-top:2rem;border:1px solid var(--hair);box-shadow:0 30px 60px -45px rgba(43,38,33,.35);background:#fff;overflow:hidden;position:relative}
+.page img{display:block;width:100%;height:auto}
+.cap{margin-top:.6rem;font-size:.85rem;color:var(--soft)}
+.locked{position:relative}
+.locked .veil{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.85))}
+.locked .veil p{font:400 1.5rem/1.35 var(--f-display);color:var(--ink)}
+.locked .veil span{display:block;font:300 .95rem var(--f-body);color:var(--soft);margin-top:.4rem}
+.buy{margin-top:2.8rem;display:inline-block;font:400 1.6rem var(--f-display);text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent);padding-bottom:4px}
+.price{margin-top:.8rem;color:var(--soft);font-size:.95rem}
+.price s{margin-right:.4rem}
+.price b{color:var(--ink);font-weight:600}
+
+.hero{margin-top:2rem;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(13,15,19,.6)}
+.hero img,.bcover img{display:block;width:100%;height:auto}
+h2{font:400 clamp(1.7rem,4.5vw,2.3rem)/1.2 var(--f-display);margin-top:3.5rem}
+h2 .k{font-style:italic;color:var(--soft);font-size:.7em;margin-left:.4rem}
+.lead{color:var(--soft);margin-top:.6rem}
+ul.inside{margin:1.2rem 0 0;padding:0;list-style:none}
+ul.inside li{padding:.7rem 0;border-top:1px solid var(--hair)}
+ul.inside li b{font-weight:600}
+.tick{margin-top:1.2rem;border:1px solid var(--hair);border-radius:6px;padding:.4rem 1.1rem;background:#fcfbf9}
+.tick .h{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:.6rem 0}
+.tick .r{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;border-top:1px solid var(--hair);font-size:.95rem}
+.tick .r i{flex:none;width:1rem;height:1rem;border:1.5px solid #b9b2a8;border-radius:3px;transform:translateY(2px)}
+.tick .r.done i{background:var(--accent);border-color:var(--accent)}
+.tick .r.done span{color:var(--soft);text-decoration:line-through}
+.tag{flex:none;margin-left:auto;font-size:.72rem;padding:.1rem .5rem;border-radius:4px;background:#f0ede8;color:var(--soft);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.93rem}
+.tbl th{text-align:left;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:.5rem .4rem;border-bottom:1px solid var(--ink)}
+.tbl td{padding:.65rem .4rem;border-bottom:1px solid var(--hair);vertical-align:top}
+.tbl td.w{font:italic 400 1.15rem var(--f-display);color:var(--accent);width:2.5rem}
+.tbl td.s{color:var(--soft)}
+.bcover{margin-top:1.4rem;border-radius:6px;overflow:hidden}
+.lockwrap{position:relative;margin-top:.2rem}
+.lockwrap .blur{filter:blur(4px);user-select:none;pointer-events:none;opacity:.7}
+.lockwrap .veil{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.92))}
+.lockwrap .veil p{font:400 1.35rem/1.35 var(--f-display)}
+.lockwrap .veil span{display:block;font:300 .9rem var(--f-body);color:var(--soft);margin-top:.3rem}
+.plans{margin-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.plan{border:1px solid var(--hair);border-radius:6px;padding:1.1rem 1.2rem;text-decoration:none;color:inherit;display:block}
+.plan:hover{border-color:var(--accent)}
+.plan b{display:block;font:400 1.4rem var(--f-display)}
+.plan span{color:var(--soft);font-size:.9rem}
+.plan .p{display:block;margin-top:.5rem;color:var(--accent);font-weight:600}
+.plan.all{grid-column:1/-1;background:#fbfaf7}
+@media (max-width:560px){.plans{grid-template-columns:1fr}.tbl td.s{display:none}.tbl th:last-child{display:none}}
+</style></head><body>
+<div class="wrap">
+<a class="back" href="./#roadmap">← Về trang tài liệu</a>
+<p class="label">Xem trước · Template Notion</p>
+<h1>Embedded Roadmap 6 tháng.</h1>
+<p class="note">Tám tuần nền tảng C chung, rồi đi sâu vào một trong ba nhánh. Trang này cho bạn xem khung lộ trình và một phần nội dung thật trong template.</p>
+<div class="hero"><img src="assets/notion/cover-tron-bo.png" alt="Ảnh bìa Embedded Roadmap trọn bộ 3 nhánh" width="1500" height="300"></div>
+
+<h2>Bên trong mỗi gói</h2>
+<ul class="inside">
+<li><b>Trang Roadmap</b> · bảng 26 tuần, mỗi tuần có chủ đề, mục tiêu và một bài thực hành.</li>
+<li><b>Bảng tick theo tuần</b> · khoảng 140 đầu việc, mỗi tuần 4 việc và 1 bài thực hành, xem dạng Board theo tuần.</li>
+<li><b>Kho dự án thực hành</b> · mỗi dự án có tiêu chí "thế nào là xong" và một dòng mẫu để ghi vào CV.</li>
+<li><b>Review Chủ nhật</b> · 26 trang tuần tạo sẵn, 5 câu hỏi, khoảng 15 phút mỗi tuần.</li>
+<li><b>Bản đồ tech stack</b> · công nghệ nào bắt buộc, nên có hay mở rộng, và học ở tuần nào.</li>
+</ul>
+
+<h2>Một tuần trong bảng tick</h2>
+<p class="lead">Ví dụ tuần 2. Bạn mở Notion, làm xong việc nào thì tick việc đó.</p>
+<div class="tick">
+<div class="h">Tuần 02 · Mảng, chuỗi, con trỏ</div>
+<div class="r done"><i></i><span>Mảng 1 chiều, 2 chiều; chuỗi là mảng char kết thúc bằng '\0'</span><em class="tag">📖 Học</em></div>
+<div class="r done"><i></i><span>Con trỏ: &amp;, *, con trỏ và mảng, số học con trỏ</span><em class="tag">📖 Học</em></div>
+<div class="r"><i></i><span>Tự viết lại strlen, strcpy, strcmp bằng con trỏ</span><em class="tag">💻 Code</em></div>
+<div class="r"><i></i><span>Truyền mảng vào hàm, trả kết quả qua con trỏ (out parameter)</span><em class="tag">💻 Code</em></div>
+<div class="r"><i></i><span>🏁 Đảo chuỗi tại chỗ bằng 2 con trỏ + tìm max/min của mảng bằng con trỏ</span><em class="tag">🏁 Thực hành</em></div>
+</div>
+
+<h2>8 tuần nền tảng C <span class="k">chung cho mọi gói</span></h2>
+<table class="tbl"><tr><th>Tuần</th><th>Chủ đề</th><th>Thực hành</th></tr><tr><td class='w'>1</td><td>Môi trường + C cơ bản</td><td class='s'>Đổi giá trị ADC 12-bit sang điện áp, in ra 10 mẫu</td></tr><tr><td class='w'>2</td><td>Mảng, chuỗi, con trỏ</td><td class='s'>Đảo chuỗi tại chỗ bằng 2 con trỏ, tìm max/min bằng con trỏ</td></tr><tr><td class='w'>3</td><td>Struct, enum, union, phép toán bit</td><td class='s'>Struct dữ liệu cảm biến và bộ hàm thao tác bit</td></tr><tr><td class='w'>4</td><td>Bộ nhớ, từ khóa, con trỏ hàm</td><td class='s'>Menu lệnh dùng mảng con trỏ hàm</td></tr><tr><td class='w'>5</td><td>Cấu trúc dữ liệu cho nhúng</td><td class='s'>Ring buffer có test assert, state machine đèn giao thông</td></tr><tr><td class='w'>6</td><td>C cơ bản: chia module</td><td class='s'>Tách ring_buffer và led_sim thành .c/.h, build nhiều file</td></tr><tr><td class='w'>7</td><td>C cho nhúng</td><td class='s'>Memory pool tĩnh, interface cảm biến bằng con trỏ hàm</td></tr><tr><td class='w'>8</td><td>Công cụ của kỹ sư</td><td class='s'>Repo GitHub tuần 1-7, build bằng Makefile, có README</td></tr></table>
+
+<h2>Bare-metal <span class="k">Nhúng vi điều khiển</span></h2>
+<div class="bcover"><img src="assets/notion/cover-bare-metal.png" alt="Ảnh bìa gói Bare-metal" width="1500" height="300" loading="lazy"></div>
+<p class="lead">Lập trình STM32 trực tiếp trên thanh ghi, đi từ GPIO đến DMA, FreeRTOS và bootloader. Đồ nghề: Nucleo hoặc Blue Pill, logic analyzer, vài cảm biến I2C/SPI.</p>
+<table class="tbl"><tr><th>Tuần</th><th>Chủ đề</th><th>Thực hành</th></tr><tr><td class='w'>9</td><td>Điện tử tối thiểu + board đầu tiên</td><td class='s'>Video LED đổi trạng thái mỗi lần nhấn nút</td></tr><tr><td class='w'>10</td><td>Datasheet + GPIO bằng thanh ghi</td><td class='s'>Blink và đọc nút 100% bằng thanh ghi, không HAL</td></tr><tr><td class='w'>11</td><td>Ngắt ngoài, NVIC, UART log</td><td class='s'>Đếm số lần nhấn bằng ngắt, in qua UART</td></tr></table>
+<div class="lockwrap"><table class="tbl blur" aria-hidden="true"><tr><td class='w'>12</td><td>Timer + PWM</td><td class='s'>Bài thực hành tuần 12</td></tr><tr><td class='w'>13</td><td>ADC + Dự án 1</td><td class='s'>Bài thực hành tuần 13</td></tr><tr><td class='w'>14</td><td>UART ngắt + shell</td><td class='s'>Bài thực hành tuần 14</td></tr><tr><td class='w'>15</td><td>I2C chuyên sâu</td><td class='s'>Bài thực hành tuần 15</td></tr><tr><td class='w'>16</td><td>SPI: màn hình và thẻ nhớ</td><td class='s'>Bài thực hành tuần 16</td></tr><tr><td class='w'>17</td><td>DMA</td><td class='s'>Bài thực hành tuần 17</td></tr></table>
+<div class="veil"><div><p>Tuần 12 đến 26 nằm trong bản đầy đủ.</p><span>Kèm bảng tick từng tuần, 3 dự án lên GitHub và phần chuẩn bị phỏng vấn.</span></div></div></div>
+
+<h2>Automotive <span class="k">Phần mềm ECU ô tô</span></h2>
+<div class="bcover"><img src="assets/notion/cover-automotive.png" alt="Ảnh bìa gói Automotive" width="1500" height="300" loading="lazy"></div>
+<p class="lead">Làm phần mềm theo cách của ngành ô tô: CAN, chẩn đoán UDS, AUTOSAR, MISRA C và quy trình V-model. Đồ nghề: 2 board STM32 có CAN, transceiver, USB-CAN.</p>
+<table class="tbl"><tr><th>Tuần</th><th>Chủ đề</th><th>Thực hành</th></tr><tr><td class='w'>9</td><td>Điện tử + MCU cơ bản</td><td class='s'>Blink + nút nhấn bằng thanh ghi, log qua UART</td></tr><tr><td class='w'>10</td><td>Ngắt, Timer, PWM, ADC</td><td class='s'>Biến trở điều khiển độ sáng LED qua ADC → PWM</td></tr><tr><td class='w'>11</td><td>State machine kiểu ô tô</td><td class='s'>Dự án 1: hệ thống xi-nhan có sơ đồ trạng thái</td></tr></table>
+<div class="lockwrap"><table class="tbl blur" aria-hidden="true"><tr><td class='w'>12</td><td>CAN bus: lý thuyết</td><td class='s'>Bài thực hành tuần 12</td></tr><tr><td class='w'>13</td><td>CAN trên STM32</td><td class='s'>Bài thực hành tuần 13</td></tr><tr><td class='w'>14</td><td>Dự án 2: mạng CAN + DBC</td><td class='s'>Bài thực hành tuần 14</td></tr><tr><td class='w'>15</td><td>ISO-TP + UDS</td><td class='s'>Bài thực hành tuần 15</td></tr><tr><td class='w'>16</td><td>LIN, CAN FD, Ethernet</td><td class='s'>Bài thực hành tuần 16</td></tr><tr><td class='w'>17</td><td>MISRA C</td><td class='s'>Bài thực hành tuần 17</td></tr></table>
+<div class="veil"><div><p>Tuần 12 đến 26 nằm trong bản đầy đủ.</p><span>Kèm bảng tick từng tuần, 3 dự án lên GitHub và phần chuẩn bị phỏng vấn.</span></div></div></div>
+
+<h2>Embedded Linux <span class="k">Linux trên thiết bị</span></h2>
+<div class="bcover"><img src="assets/notion/cover-embedded-linux.png" alt="Ảnh bìa gói Embedded Linux" width="1500" height="300" loading="lazy"></div>
+<p class="lead">Đưa Linux lên thiết bị: lập trình hệ thống, thread, driver kernel, device tree, Buildroot và Yocto. Đồ nghề: Raspberry Pi 4/5 hoặc BeagleBone, USB-UART, cảm biến I2C.</p>
+<table class="tbl"><tr><th>Tuần</th><th>Chủ đề</th><th>Thực hành</th></tr><tr><td class='w'>9</td><td>Linux cho người dùng nâng cao</td><td class='s'>Script bash cài môi trường + nén log theo ngày</td></tr><tr><td class='w'>10</td><td>Lập trình hệ thống: file + process</td><td class='s'>Mini shell tự viết, xử lý được Ctrl+C</td></tr><tr><td class='w'>11</td><td>Thread + IPC</td><td class='s'>Producer-consumer đa luồng + chat TCP</td></tr></table>
+<div class="lockwrap"><table class="tbl blur" aria-hidden="true"><tr><td class='w'>12</td><td>Dự án 1: server đa luồng</td><td class='s'>Bài thực hành tuần 12</td></tr><tr><td class='w'>13</td><td>Raspberry Pi + phần cứng</td><td class='s'>Bài thực hành tuần 13</td></tr><tr><td class='w'>14</td><td>I2C và SPI trong Linux</td><td class='s'>Bài thực hành tuần 14</td></tr><tr><td class='w'>15</td><td>Dự án 2: trạm đo trên Pi</td><td class='s'>Bài thực hành tuần 15</td></tr><tr><td class='w'>16</td><td>Cross-compile + boot</td><td class='s'>Bài thực hành tuần 16</td></tr><tr><td class='w'>17</td><td>Kernel + device tree</td><td class='s'>Bài thực hành tuần 17</td></tr></table>
+<div class="veil"><div><p>Tuần 12 đến 26 nằm trong bản đầy đủ.</p><span>Kèm bảng tick từng tuần, 4 dự án lên GitHub và phần chuẩn bị phỏng vấn.</span></div></div></div>
+
+<h2>Chọn gói</h2>
+<p class="lead">Chuyển khoản xong, bạn nhận link Notion trong vòng 24 giờ. Bấm Duplicate là có bản riêng trong Notion của bạn.</p>
+<div class="plans">
+<a class="plan" href="./#roadmap-bare-metal"><b>Bare-metal</b><span>Nền tảng C + nhánh vi điều khiển</span><em class="p">199.000đ →</em></a>
+<a class="plan" href="./#roadmap-automotive"><b>Automotive</b><span>Nền tảng C + nhánh phần mềm ô tô</span><em class="p">199.000đ →</em></a>
+<a class="plan" href="./#roadmap-linux"><b>Embedded Linux</b><span>Nền tảng C + nhánh Linux trên thiết bị</span><em class="p">199.000đ →</em></a>
+<a class="plan all" href="./#roadmap"><b>Trọn bộ 3 nhánh</b><span>Nền tảng C và cả ba nhánh, đủ 20 dự án. Rẻ hơn 198.000đ so với mua lẻ.</span><em class="p">399.000đ →</em></a>
+</div>
+</div>
+</body></html>

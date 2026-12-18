@@ -71,6 +71,16 @@ button.buy{background:none;border:0;padding:0 0 2px;font:400 .95rem var(--f-body
 button.buy:hover{color:var(--accent)}
 @media (max-width:560px){.item{grid-template-columns:1fr}.item .side{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between;align-items:baseline;text-align:left;margin-top:.6rem}}
 .combo{margin-top:1.5rem;color:var(--soft);font-size:.95rem}
+.rm-group{grid-template-columns:1fr}
+.opts{list-style:none;margin:1.4rem 0 0;padding:0;grid-column:1/-1}
+.opt{display:grid;grid-template-columns:1fr auto;gap:.3rem 2rem;padding:1.1rem 0 1.1rem 1.2rem;border-left:2px solid var(--hair);margin-top:.4rem}
+.opt:hover{border-left-color:var(--accent)}
+.opt h4{font:400 1.45rem var(--f-display);margin:0}
+.opt h4 .kind{font:italic 400 1rem var(--f-display);color:var(--soft);margin-left:.4rem}
+.opt p{grid-column:1;color:var(--soft);font-size:.95rem;max-width:34em}
+.opt .side{grid-column:2;grid-row:1/span 2;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.opt .price{font-size:1.4rem}
+@media (max-width:560px){.opt{grid-template-columns:1fr}.opt .side{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;text-align:left;margin-top:.5rem}}
 
 /* roadmap */
 .months{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.75rem 2.5rem}
@@ -251,10 +261,32 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
         <h2 class="reveal">Những thứ mình dùng thật, viết lại cho bạn.</h2>
         <p class="intro">Chuyển khoản xong là nhận link trong ngày. Khi tài liệu được cập nhật, bạn nhận bản mới qua cùng link đó.</p>
         <ul class="menu">
-          <li class="item reveal" id="roadmap">
-            <h3><a class="pname" href="#roadmap">Embedded Roadmap <span class="kind">Notion</span></a></h3>
-            <p>Lộ trình sáu tháng từ con số không đến lúc đi phỏng vấn fresher. Có bảng tick theo tuần, kho dự án thực hành và mẫu tự review mỗi Chủ nhật.</p>
-            <div class="side"><span class="price">199.000đ</span><button class="buy" data-code="VW01" data-name="Embedded Roadmap" data-price="199.000đ" data-amount="199000" data-prefix="RM">Mua</button><button class="share" type="button">Chép link</button></div>
+          <li class="item rm-group reveal">
+            <h3>Embedded Roadmap <span class="kind">Notion</span></h3>
+            <p>Lộ trình sáu tháng từ con số không đến lúc đi phỏng vấn fresher. Tám tuần đầu học chung nền tảng C, sau đó đi sâu vào một nhánh. Gói nào cũng có bảng tick theo tuần, kho dự án thực hành và mẫu tự review mỗi Chủ nhật.</p>
+            <a class="sample-link peek" href="xem-truoc-roadmap.html">Xem trước tổng quan lộ trình <span class="arw">→</span></a>
+            <ul class="opts">
+              <li class="opt" id="roadmap-bare-metal">
+                <h4><a class="pname" href="#roadmap-bare-metal">Bare-metal <span class="kind">Nhúng vi điều khiển</span></a></h4>
+                <p>Nền tảng C rồi 18 tuần làm việc trực tiếp với STM32: thanh ghi, ngắt, timer, UART, I2C, SPI, DMA, FreeRTOS và bootloader. Có 3 dự án trên GitHub.</p>
+                <div class="side"><span class="price">199.000đ</span><button class="buy" data-code="VW01B" data-name="Embedded Roadmap · Bare-metal" data-price="199.000đ" data-amount="199000" data-prefix="RMBM">Mua</button><button class="share" type="button">Chép link</button></div>
+              </li>
+              <li class="opt" id="roadmap-automotive">
+                <h4><a class="pname" href="#roadmap-automotive">Automotive <span class="kind">Phần mềm ô tô</span></a></h4>
+                <p>Nền tảng C rồi 18 tuần theo cách làm của ngành ô tô: CAN, LIN, UDS, AUTOSAR, MISRA C và quy trình V-model, thực hành với hai board STM32 nối mạng CAN. Có 3 dự án trên GitHub.</p>
+                <div class="side"><span class="price">199.000đ</span><button class="buy" data-code="VW01A" data-name="Embedded Roadmap · Automotive" data-price="199.000đ" data-amount="199000" data-prefix="RMAU">Mua</button><button class="share" type="button">Chép link</button></div>
+              </li>
+              <li class="opt" id="roadmap-linux">
+                <h4><a class="pname" href="#roadmap-linux">Embedded Linux <span class="kind">Linux trên thiết bị</span></a></h4>
+                <p>Nền tảng C rồi 18 tuần trên Raspberry Pi: lập trình hệ thống, thread, driver kernel, device tree, Buildroot và Yocto. Có 4 dự án trên GitHub.</p>
+                <div class="side"><span class="price">199.000đ</span><button class="buy" data-code="VW01L" data-name="Embedded Roadmap · Embedded Linux" data-price="199.000đ" data-amount="199000" data-prefix="RMLX">Mua</button><button class="share" type="button">Chép link</button></div>
+              </li>
+              <li class="opt" id="roadmap">
+                <h4><a class="pname" href="#roadmap">Trọn bộ 3 nhánh <span class="kind">cả ba gói</span></a></h4>
+                <p>Nền tảng C chung và cả ba nhánh mở sẵn, đủ 20 dự án. Hợp khi bạn chưa chắc chọn hướng nào, hoặc muốn học thêm nhánh thứ hai sau này.</p>
+                <div class="side"><span class="deal">Rẻ hơn 198.000đ so với mua lẻ</span><span class="price">399.000đ</span><button class="buy" data-code="VW01T" data-name="Embedded Roadmap · Trọn bộ 3 nhánh" data-price="399.000đ" data-amount="399000" data-prefix="RM3">Mua</button><button class="share" type="button">Chép link</button></div>
+              </li>
+            </ul>
           </li>
           <li class="item reveal" id="phong-van-40">
             <h3><a class="pname" href="#phong-van-40">40 câu phỏng vấn nhúng <span class="kind">PDF</span></a></h3>
@@ -268,7 +300,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
             <div class="side"><span class="price">39.000đ</span><button class="buy" data-code="VW03" data-name="Planner & Tracker" data-price="39.000đ" data-amount="39000" data-prefix="PL">Mua</button><button class="share" type="button">Chép link</button></div>
           </li>
         </ul>
-        <p class="combo" id="tron-bo">Lấy cả ba với giá 249.000đ. <button class="buy" data-code="VW00" data-name="Trọn bộ ba tài liệu" data-price="249.000đ" data-amount="249000" data-prefix="TB">Mua trọn bộ</button> <button class="share" type="button">Chép link</button></p>
+        <p class="combo" id="tron-bo">Lấy cả ba tài liệu (Roadmap một nhánh tự chọn, 40 câu phỏng vấn, Planner) với giá 249.000đ. <button class="buy" data-code="VW00" data-name="Trọn bộ ba tài liệu" data-price="249.000đ" data-amount="249000" data-prefix="TB">Mua trọn bộ</button> <button class="share" type="button">Chép link</button></p>
       </div>
     </div>
   </section>
