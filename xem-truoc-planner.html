@@ -1,0 +1,242 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xem trước: Planner &amp; Tracker Embedded · VUWEED</title>
+<meta name="description" content="Xem trước Planner & Tracker trên Google Sheet: dashboard giờ học, tiến độ từng chủ đề theo lộ trình Embedded và danh sách nơi đã nộp CV thực tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;600;700;800&display=swap">
+<style>
+:root{--paper:#ffffff;--ink:#2b2621;--soft:#7d746a;--hair:#e6e2dc;--accent:#1800ad;
+--navy:#1800ad;--teal:#0f9d8f;--coral:#e8603c;--gold:#d99a00;--plum:#8e44ad;--green:#1e9e6a;--red:#d64545;--grey:#8a8aa0;
+--f-display:"Cormorant Garamond","Garamond","Times New Roman",serif;--f-body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:300 17px/1.8 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:0 auto;padding:3.5rem 1.4rem 5rem}
+.back{font-size:.9rem;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--hair)}
+.back:hover{color:var(--accent);border-color:var(--accent)}
+.label{margin-top:3rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+h1{font:400 clamp(2.2rem,6vw,3.2rem)/1.15 var(--f-display);margin-top:.6rem}
+.note{margin-top:1rem;font:italic 400 1.2rem/1.5 var(--f-display);color:var(--soft);max-width:44rem}
+.hint{margin-top:2.2rem;font-size:.85rem;color:var(--soft)}
+.hint b{color:var(--teal);font-weight:600}
+
+/* sheet frame */
+.sheet{margin-top:1rem;border:1px solid var(--hair);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -45px rgba(43,38,33,.45);background:#fff}
+.bar{display:flex;align-items:center;gap:.5rem;padding:.55rem .9rem;background:#f7f7f9;border-bottom:1px solid var(--hair);font:600 .78rem var(--f-body);color:#5f6368}
+.bar i{width:18px;height:22px;border-radius:3px;background:#0f9d58;display:inline-block;position:relative}
+.bar i:after{content:"";position:absolute;inset:6px 4px;border:1.5px solid #fff;border-radius:1px}
+.bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:2px;padding:0 .5rem;background:#f1f1f4;border-top:1px solid var(--hair);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:none;font:600 .78rem var(--f-body);color:#5f6368;padding:.6rem .9rem;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);border-bottom-color:var(--c,var(--navy))}
+.pane{display:none;padding:1.4rem 1.3rem 1.6rem;font-family:var(--f-body)}
+.pane.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* dashboard */
+.dh{display:flex;align-items:center;gap:1.2rem;padding-bottom:.9rem;border-bottom:2px solid var(--navy)}
+.dh img{height:38px;width:auto}
+.dh h2{font:800 1.45rem/1.1 var(--f-body);color:var(--navy);letter-spacing:.02em}
+.dh p{font:400 .8rem/1.4 var(--f-body);color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.1rem}
+.kpi{background:var(--t);border-top:4px solid var(--c);padding:.8rem .6rem .7rem;text-align:center;border-radius:0 0 6px 6px;transform:translateY(10px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.go .kpi{transform:none;opacity:1}
+.kpi:nth-child(2){transition-delay:.08s}.kpi:nth-child(3){transition-delay:.16s}.kpi:nth-child(4){transition-delay:.24s}
+.kpi small{display:block;font:700 .62rem var(--f-body);letter-spacing:.08em;color:var(--grey)}
+.kpi b{display:block;font:800 1.9rem/1.2 var(--f-body);color:var(--c);margin:.15rem 0}
+.kpi em{font:italic 400 .7rem var(--f-body);color:var(--grey)}
+.two>div,.charts>div{min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.4rem}
+.sec{font:800 .75rem var(--f-body);letter-spacing:.06em;color:var(--c,var(--navy));border-bottom:1px solid var(--hair);padding-bottom:.3rem;margin-bottom:.4rem}
+.row{display:grid;grid-template-columns:7.2rem 2.6rem minmax(0,1fr) 3rem;align-items:center;gap:.5rem;font-size:.8rem;padding:.32rem 0;border-bottom:1px solid #f0eef6}
+.row .n{font-weight:700;color:var(--c)}
+.row .p{font-weight:700;color:var(--c);text-align:right}
+.row .k{color:var(--grey);text-align:right;font-size:.75rem}
+.dots{display:flex;gap:3px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c);transition:background .3s}
+.dots i.f{background:var(--c)}
+.cv{display:grid;grid-template-columns:7.2rem 1.6rem minmax(0,1fr) 2.6rem;align-items:center;gap:.5rem;font-size:.8rem;padding:.32rem 0;border-bottom:1px solid #f0eef6}
+.cv .n{font-weight:700;color:var(--c)}.cv .v{font-weight:800;color:var(--c);text-align:center}.cv .k{color:var(--grey);text-align:right;font-size:.75rem}
+.track{height:9px;background:#f2f1f6;border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--c);border-radius:5px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.charts{display:grid;grid-template-columns:1.6fr 1fr;gap:1.2rem;margin-top:1.6rem}
+.card{border:1px solid var(--hair);border-radius:8px;padding:.8rem .9rem}
+.card h4{font:700 .82rem var(--f-body);text-align:center;margin-bottom:.4rem}
+.card svg{display:block;width:100%;height:auto;overflow:visible}
+.col{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.go .col{transform:scaleY(1)}
+.tgt{stroke-dasharray:6 5;stroke-dashoffset:300;transition:stroke-dashoffset 1.4s ease .3s}
+.go .tgt{stroke-dashoffset:0}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .8rem;font-size:.7rem;color:var(--soft);margin-top:.3rem}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.donut{max-width:190px;margin:.4rem auto 0}
+.donut circle{fill:none;stroke-width:14;transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)}
+.remind{margin-top:1.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.remind p{font-size:.78rem;line-height:1.45;padding:.6rem .75rem;border-left:3px solid var(--c);background:var(--t);border-radius:0 6px 6px 0}
+
+/* grids */
+.grid{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.78rem}
+th{background:var(--c,var(--navy));color:#fff;font-weight:700;padding:.5rem .45rem;text-align:center;white-space:nowrap}
+td{padding:.42rem .45rem;border-bottom:1px solid #eeeef3;text-align:center;white-space:nowrap}
+td.l{text-align:left}
+tbody tr:nth-child(even) td{background:var(--z,#fafafe)}
+.chip{display:inline-block;font-weight:700;font-size:.72rem;padding:.1rem .5rem;border-radius:20px;color:var(--c);background:var(--t)}
+.tick{width:26px;height:22px;border-radius:4px;border:1px solid #e3e1ee;cursor:pointer;font-weight:800;color:#fff;background:#fff;transition:background .2s,transform .15s}
+.tick.on{background:var(--c);border-color:var(--c)}
+.tick:active{transform:scale(.9)}
+.tick.na{background:#f4f4f8;border-color:#f4f4f8;cursor:default;color:#c8c8d4}
+.st-done{color:var(--green);font-weight:700}.st-doing{color:#e89b1a;font-weight:700}.st-no{color:var(--grey)}
+.cap{margin-top:.7rem;font-size:.85rem;color:var(--soft)}
+.feat{margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.feat h3{font:500 1.35rem/1.25 var(--f-display)}
+.feat p{font-size:.92rem;color:var(--soft);margin-top:.3rem;line-height:1.6}
+.buy{margin-top:2.8rem;display:inline-block;font:400 1.6rem var(--f-display);text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent);padding-bottom:4px}
+.price{margin-top:.8rem;color:var(--soft);font-size:.95rem}
+.price b{color:var(--ink);font-weight:600}
+@media (max-width:720px){
+ .wrap{padding:2.5rem 1rem 4rem}
+ .pane{padding:1rem .8rem 1.2rem}
+ .kpis{grid-template-columns:1fr 1fr}
+ .two,.charts,.remind,.feat{grid-template-columns:1fr}
+ .row,.cv{grid-template-columns:6.4rem 2.3rem minmax(0,1fr) 2.4rem;font-size:.76rem}
+ .dots{gap:2px}.dots i{width:7px;height:7px;border-width:1.3px}
+ .dh img{height:30px}.dh h2{font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="wrap">
+<a class="back" href="./#planner">← Về trang tài liệu</a>
+<p class="label">Xem trước · Google Sheet</p>
+<h1>Planner &amp; Tracker Embedded.</h1>
+<p class="note">Giờ học, tiến độ từng chủ đề theo lộ trình và danh sách nơi đã nộp CV thực tập, gom vào một file. Dưới đây là dashboard với dữ liệu ví dụ của một bạn đang ở tuần thứ 7.</p>
+
+<p class="hint">Bấm các tab bên dưới để xem từng trang. Ở tab <b>Chủ đề</b>, thử tick ✓ vào một việc rồi quay lại Dashboard: số liệu tự cập nhật.</p>
+<div class="sheet" id="sheet">
+  <div class="bar"><i></i><span>VUWEED · Planner &amp; Tracker Embedded</span></div>
+
+  <section class="pane on" id="p-dash" role="tabpanel">
+    <div class="dh"><img src="logo-black.png" alt="VUWEED"><div><h2>PLANNER &amp; TRACKER</h2><p>Hành trình Embedded của Bạn · nhánh Bare-metal · đang ở tuần 7 / 26</p></div></div>
+    <div class="kpis">
+      <div class="kpi" style="--c:var(--navy);--t:#eceafb"><small>TỔNG GIỜ ĐÃ HỌC</small><b><span data-count="hours" data-dec="1">0</span> h</b><em>trong 41 ngày có học</em></div>
+      <div class="kpi" style="--c:var(--teal);--t:#e2f4f1"><small>GIỜ HỌC TUẦN NÀY</small><b><span data-count="week" data-dec="1">0</span> h</b><em>mục tiêu 12 h / tuần</em></div>
+      <div class="kpi" style="--c:var(--gold);--t:#fcf3d9"><small>TIẾN ĐỘ LỘ TRÌNH</small><b><span data-count="road">0</span>%</b><em>Nền tảng C + Bare-metal</em></div>
+      <div class="kpi" style="--c:var(--coral);--t:#fdece6"><small>CV ĐÃ NỘP</small><b><span data-count="cv">0</span></b><em>mục tiêu 30 · 3 phỏng vấn</em></div>
+    </div>
+    <div class="two">
+      <div><p class="sec">TIẾN ĐỘ THEO NHÁNH</p><div id="tracks"></div></div>
+      <div><p class="sec" style="--c:var(--coral)">TÌNH TRẠNG CV</p><div id="cvs"></div></div>
+    </div>
+    <div class="charts">
+      <div class="card"><h4>Giờ học theo tuần so với mục tiêu</h4><svg id="wk" viewBox="0 0 420 190" role="img" aria-label="Biểu đồ cột giờ học 7 tuần"></svg>
+        <div class="legend"><span style="--c:var(--teal)"><i></i>Giờ học</span><span style="--c:var(--coral)"><i></i>Mục tiêu</span></div></div>
+      <div class="card"><h4>Tình trạng CV đã nộp</h4><svg id="dn" class="donut" viewBox="0 0 120 120" role="img" aria-label="Biểu đồ tròn tình trạng CV"></svg><div class="legend" id="dnl"></div></div>
+    </div>
+    <div class="remind">
+      <p style="--c:var(--teal);--t:#e2f4f1">Còn 4,5 giờ nữa là đạt mục tiêu tuần.</p>
+      <p style="--c:var(--coral);--t:#fdece6">2 CV chờ phản hồi quá 14 ngày, nên gửi mail follow-up.</p>
+      <p style="--c:var(--gold);--t:#fcf3d9" id="doing">Chủ đề đang học dở: 2</p>
+    </div>
+  </section>
+
+  <section class="pane" id="p-log" role="tabpanel" style="--c:var(--teal);--z:#f1faf8">
+    <div class="grid"><table><thead><tr><th>Ngày</th><th>Tuần</th><th>Chủ đề (chọn)</th><th>Nhánh</th><th>Số giờ</th><th>Loại buổi học</th><th>Tập trung</th><th>Ghi chú / học được gì</th></tr></thead><tbody id="logb"></tbody></table></div>
+    <p class="cap">Mỗi buổi học một dòng. Chủ đề chọn từ danh sách, cột Tuần và Nhánh tự điền.</p>
+  </section>
+
+  <section class="pane" id="p-top" role="tabpanel" style="--c:var(--navy)">
+    <div class="grid"><table><thead><tr><th>Mã</th><th>Nhánh</th><th>Chủ đề</th><th>Việc 1</th><th>Việc 2</th><th>Việc 3</th><th>Việc 4</th><th>Việc 5</th><th>Thực hành</th><th>Tiến độ</th><th>Trạng thái</th></tr></thead><tbody id="topb"></tbody></table></div>
+    <p class="cap">62 chủ đề theo Embedded Roadmap: 8 tuần nền tảng C và 3 nhánh Bare-metal, Automotive, Embedded Linux. Ở đây hiện 12 dòng đầu.</p>
+  </section>
+
+  <section class="pane" id="p-cv" role="tabpanel" style="--c:var(--coral);--z:#fef6f2">
+    <div class="grid"><table><thead><tr><th>Ngày nộp</th><th>Công ty</th><th>Vị trí</th><th>Mảng</th><th>Khu vực</th><th>Kênh nộp</th><th>Trạng thái</th><th>Số ngày chờ</th></tr></thead><tbody id="cvb"></tbody></table></div>
+    <p class="cap">Tên công ty trong ví dụ là giả định. Ô chờ quá 14 ngày tự tô cam để nhắc bạn follow-up.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="p-dash" style="--c:var(--navy)">Dashboard</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p-log" style="--c:var(--teal)">Giờ học</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p-top" style="--c:var(--navy)">Chủ đề</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p-cv" style="--c:var(--coral)">Nộp CV</button>
+    <button class="tab" role="tab" aria-selected="false" disabled style="opacity:.55;cursor:default">Tổng hợp tuần</button>
+    <button class="tab" role="tab" aria-selected="false" disabled style="opacity:.55;cursor:default">Cài đặt</button>
+  </div>
+</div>
+
+<div class="feat">
+  <div><h3>Học đều mỗi tuần</h3><p>Ghi giờ học theo từng buổi, so với mục tiêu tuần và xem 26 tuần trên một biểu đồ.</p></div>
+  <div><h3>Bám sát lộ trình</h3><p>Mỗi chủ đề có sẵn 4 đến 5 việc và một bài thực hành. Tick xong việc nào, phần trăm tự tăng.</p></div>
+  <div><h3>Không quên follow-up</h3><p>Theo dõi từng nơi đã nộp CV, trạng thái, ngày phỏng vấn và câu hỏi đã gặp.</p></div>
+</div>
+
+<a class="buy" href="./#planner">Mua Planner &amp; Tracker</a>
+<p class="price"><b>39.000đ</b> · nhận link Google Sheet, bấm “Tạo bản sao” là dùng được ngay</p>
+</div>
+
+<script>
+(function(){
+var C={navy:"#1800ad",teal:"#0f9d8f",coral:"#e8603c",gold:"#d99a00",plum:"#8e44ad",green:"#1e9e6a",red:"#d64545",grey:"#8a8aa0",ink:"#5b6b8c"};
+var TR=[["Nền tảng C",C.navy,"#eceafb",8],["Bare-metal",C.teal,"#e2f4f1",18],["Automotive",C.coral,"#fdece6",18],["Embedded Linux",C.gold,"#fcf3d9",18]];
+// topics shown in the Chủ đề tab: [code, track index, name, tasks, done-ticks]
+var TOP=[["F01",0,"Môi trường + C cơ bản",6,6],["F02",0,"Mảng, chuỗi, con trỏ",6,6],["F03",0,"Struct, enum, union, phép toán bit",6,6],["F04",0,"Bộ nhớ, từ khóa, con trỏ hàm",6,6],["F05",0,"Cấu trúc dữ liệu cho nhúng",6,6],["F06",0,"C cơ bản",6,4],["F07",0,"C cho nhúng",6,1],["F08",0,"Công cụ của kỹ sư + chọn nhánh",6,0],
+["BM01",1,"Điện tử tối thiểu + board đầu tiên",5,0],["BM02",1,"Datasheet + GPIO bằng thanh ghi",5,0],["AU01",2,"Điện tử + MCU cơ bản",5,0],["LX01",3,"Linux cho người dùng nâng cao",5,0]];
+var ticks=TOP.map(function(t){var a=[];for(var i=0;i<6;i++)a.push(i<t[4]?1:0);if(t[3]===5){/* 4 tasks + thực hành: slot 4 is n/a */a=[i0(t,0),i0(t,1),i0(t,2),i0(t,3),-1,t[4]>=5?1:0];}return a;});
+function i0(t,i){return i<Math.min(t[4],4)?1:0}
+var WEEK=[9.5,11,12.5,8,13,12,7.5],TARGET=12;
+var CVS=[["Đã nộp",C.ink,3],["Làm bài test",C.teal,1],["Phỏng vấn",C.plum,2],["Offer",C.green,1],["Từ chối",C.red,1],["Không phản hồi",C.grey,1]];
+function pct(i){var a=ticks[i].filter(function(x){return x>=0}),d=a.filter(function(x){return x===1}).length;return d/a.length}
+function trackPct(k){var s=0;TOP.forEach(function(t,i){if(t[1]===k)s+=pct(i)});return s/TR[k][3]}
+function roadPct(){var s=0;TOP.forEach(function(t,i){if(t[1]<=1)s+=pct(i)});return s/26}
+function vals(){return{hours:WEEK.reduce(function(a,b){return a+b},0),week:WEEK[6],road:Math.round(roadPct()*100),cv:CVS.reduce(function(a,c){return a+c[2]},0)}}
+var $=function(s){return document.querySelector(s)};
+var played=false;
+function count(el,to,dec){var from=parseFloat(el.dataset.v||0),t0=null,d=900;el.dataset.v=to;
+ if(!played||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=fmt(to,dec);return}
+ function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/d);p=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*p,dec);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+function fmt(v,dec){return dec?v.toFixed(1).replace(".",","):Math.round(v)}
+function render(){
+ var v=vals();document.querySelectorAll("[data-count]").forEach(function(el){count(el,played?v[el.dataset.count]:0,el.dataset.dec)});
+ if(!$("#tracks").children.length){
+  $("#tracks").innerHTML=TR.map(function(t,k){var d="";for(var i=0;i<15;i++)d+='<i style="transition-delay:'+(i*45)+'ms"></i>';
+   return '<div class="row" style="--c:'+t[1]+'"><span class="n">'+t[0]+'</span><span class="p">0%</span><span class="dots">'+d+'</span><span class="k"></span></div>'}).join("");
+  $("#cvs").innerHTML=CVS.map(function(c){return '<div class="cv" style="--c:'+c[1]+'"><span class="n">'+c[0]+'</span><span class="v">'+c[2]+'</span><span class="track"><i></i></span><span class="k">'+Math.round(c[2]/v.cv*100)+'%</span></div>'}).join("")}
+ document.querySelectorAll("#tracks .row").forEach(function(row,k){var p=played?trackPct(k):0,n=Math.round(p*15),done=TOP.filter(function(x,i){return x[1]===k&&pct(i)>=1}).length;
+  row.querySelector(".p").textContent=Math.round(p*100)+"%";row.querySelector(".k").textContent=done+" / "+TR[k][3];
+  row.querySelectorAll(".dots i").forEach(function(d,i){d.classList.toggle("f",i<n)})});
+ var mx=Math.max.apply(null,CVS.map(function(c){return c[2]}));
+ document.querySelectorAll("#cvs .track i").forEach(function(el,i){el.style.width=(played?CVS[i][2]/mx*100:0)+"%"});
+ var doing=TOP.filter(function(t,i){var p=pct(i);return p>0&&p<1}).length;$("#doing").textContent="Chủ đề đang học dở: "+doing;
+}
+// weekly chart
+(function(){var s="",W=420,H=190,L=26,B=160,T=12,max=16,bw=(W-L-10)/WEEK.length;
+ for(var g=0;g<=16;g+=4){var y=B-(B-T)*g/max;s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#eeeef3"/><text x="'+(L-6)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#8a8aa0">'+g+'</text>'}
+ WEEK.forEach(function(h,i){var x=L+i*bw+bw*.2,hh=(B-T)*h/max;s+='<rect class="col" style="transition-delay:'+(i*90)+'ms" x="'+x+'" y="'+(B-hh)+'" width="'+bw*.6+'" height="'+hh+'" rx="3" fill="'+(h>=TARGET?C.teal:"#7fcfc6")+'"/><text x="'+(x+bw*.3)+'" y="'+(B+14)+'" font-size="9" text-anchor="middle" fill="#8a8aa0">T'+(i+1)+'</text>'});
+ var ty=B-(B-T)*TARGET/max;s+='<line class="tgt" x1="'+L+'" x2="'+W+'" y1="'+ty+'" y2="'+ty+'" stroke="'+C.coral+'" stroke-width="2"/>';
+ $("#wk").innerHTML=s})();
+function donut(){var tot=CVS.reduce(function(a,c){return a+c[2]},0),r=44,cf=2*Math.PI*r,off=0;
+ if(!$("#dn").children.length){var s='<g transform="rotate(-90 60 60)">';
+  CVS.forEach(function(c){var len=c[2]/tot*cf;s+='<circle cx="60" cy="60" r="'+r+'" stroke="'+c[1]+'" stroke-dasharray="0 '+cf+'" stroke-dashoffset="'+(-off)+'"/>';off+=len});
+  s+='</g><text x="60" y="58" text-anchor="middle" font-size="18" font-weight="800" fill="'+C.coral+'">'+tot+'</text><text x="60" y="72" text-anchor="middle" font-size="8" fill="#8a8aa0">CV đã nộp</text>';
+  $("#dn").innerHTML=s;$("#dnl").innerHTML=CVS.map(function(c){return '<span style="--c:'+c[1]+'"><i></i>'+c[0]+'</span>'}).join("");return}
+ document.querySelectorAll("#dn circle").forEach(function(el,i){var len=CVS[i][2]/tot*cf;el.setAttribute("stroke-dasharray",(len-1.5)+" "+cf)})}
+// tables
+var LOG=[["06/01","5","F05 · Cấu trúc dữ liệu cho nhúng","2,0","Code","★★★★","Ring buffer cho UART"],["07/01","5","F05 · Cấu trúc dữ liệu cho nhúng","1,5","Lý thuyết","★★★","Linked list tĩnh, không malloc"],["09/01","5","F05 · Cấu trúc dữ liệu cho nhúng","3,0","Dự án","★★★★★","Xong bài thực hành tuần 5"],["13/01","6","F06 · C cơ bản","2,0","Code","★★★★","Ôn con trỏ hàm, callback"],["15/01","6","F06 · C cơ bản","1,5","Ôn phỏng vấn","★★★","Tự trả lời câu volatile, static"],["16/01","6","F06 · C cơ bản","2,5","Code","★★★★","Viết lại bộ hàm bit"],["20/01","7","F07 · C cho nhúng","3,0","Lý thuyết","★★★★","Thanh ghi, memory-mapped I/O"],["21/01","7","F07 · C cho nhúng","1,5","Đọc tài liệu","★★","Đọc Reference Manual chương GPIO"]];
+$("#logb").innerHTML=LOG.map(function(r){return '<tr><td>'+r[0]+'</td><td style="color:#8a8aa0">'+r[1]+'</td><td class="l">'+r[2]+'</td><td style="color:'+C.navy+';font-weight:700">Nền tảng C</td><td><b>'+r[3]+'</b></td><td>'+r[4]+'</td><td style="color:'+C.gold+'">'+r[5]+'</td><td class="l">'+r[6]+'</td></tr>'}).join("");
+var CVR=[["02/01","Công ty A","Embedded Intern","Automotive","Hà Nội","LinkedIn","Offer",6],["03/01","Công ty B","Firmware Fresher","Bare-metal / IoT","TP.HCM","TopCV","Phỏng vấn",9],["05/01","Công ty C","Embedded Linux Intern","Embedded Linux","Hà Nội","ITviec","Phỏng vấn",12],["06/01","Công ty D","Firmware Intern","Bare-metal / IoT","Đà Nẵng","Email trực tiếp","Đã nộp",16],["08/01","Công ty E","Automotive SW Intern","Automotive","Hà Nội","Giới thiệu","Làm bài test",5],["09/01","Công ty F","IoT Intern","Bare-metal / IoT","TP.HCM","Website công ty","Đã nộp",15],["12/01","Công ty G","Embedded Intern","Khác","Remote","LinkedIn","Từ chối",4]];
+var SC={"Đã nộp":[C.ink,"#eef0f5"],"Làm bài test":[C.teal,"#e2f4f1"],"Phỏng vấn":[C.plum,"#f4eaf8"],"Offer":[C.green,"#e6f6ee"],"Từ chối":[C.red,"#fbeaea"]};
+$("#cvb").innerHTML=CVR.map(function(r){var s=SC[r[6]],late=r[7]>14&&(r[6]==="Đã nộp"||r[6]==="Làm bài test");return '<tr><td>'+r[0]+'</td><td class="l"><b>'+r[1]+'</b></td><td class="l">'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td><span class="chip" style="--c:'+s[0]+';--t:'+s[1]+'">'+r[6]+'</span></td><td'+(late?' style="background:#fdf3e1;color:#e89b1a;font-weight:700"':'')+'>'+r[7]+'</td></tr>'}).join("");
+function topRows(){$("#topb").innerHTML=TOP.map(function(t,i){var tr=TR[t[1]],p=pct(i),st=p>=1?'<span class="st-done">Hoàn thành</span>':p>0?'<span class="st-doing">Đang học</span>':'<span class="st-no">Chưa bắt đầu</span>';
+ var cells=ticks[i].map(function(x,j){return x<0?'<td><button class="tick na" disabled>—</button></td>':'<td><button class="tick'+(x?" on":"")+'" data-i="'+i+'" data-j="'+j+'" aria-label="Tick '+t[2]+' việc '+(j+1)+'" style="--c:'+tr[1]+'">'+(x?"✓":"")+'</button></td>'}).join("");
+ return '<tr><td style="color:'+tr[1]+';font-weight:700;font-size:.72rem">'+t[0]+'</td><td><span class="chip" style="--c:'+tr[1]+';--t:'+tr[2]+'">'+tr[0]+'</span></td><td class="l"><b>'+t[2]+'</b></td>'+cells+'<td style="font-weight:700;color:'+tr[1]+'">'+Math.round(p*100)+'%</td><td>'+st+'</td></tr>'}).join("")}
+document.getElementById("topb").addEventListener("click",function(e){var b=e.target.closest(".tick:not(.na)");if(!b)return;var i=+b.dataset.i,j=+b.dataset.j;ticks[i][j]=ticks[i][j]?0:1;topRows();render()});
+document.querySelectorAll(".tab[data-p]").forEach(function(t){t.addEventListener("click",function(){
+ document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===t)});
+ document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id===t.dataset.p)});})});
+topRows();render();donut();
+var sheet=document.getElementById("sheet");
+function play(){if(played)return;played=true;sheet.classList.add("go");setTimeout(function(){render();donut()},60)}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){play();o.disconnect()}})},{threshold:.25}).observe(sheet)}else play();
+})();
+</script>
+</body></html>
