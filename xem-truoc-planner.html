@@ -16,7 +16,9 @@ body{background:var(--paper);color:var(--ink);font:300 17px/1.8 var(--f-body);-w
 .label{margin-top:3rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
 h1{font:400 clamp(2.2rem,6vw,3.2rem)/1.15 var(--f-display);margin-top:.6rem}
 .note{margin-top:1rem;font:italic 400 1.2rem/1.5 var(--f-display);color:var(--soft);max-width:44rem}
-.hint{margin-top:2.2rem;font-size:.85rem;color:var(--soft)}
+.guide{margin-top:1.4rem;display:inline-block;font-size:.95rem;padding:.55rem .9rem;border-left:3px solid var(--teal);background:#e2f4f1;border-radius:0 6px 6px 0}
+.guide b{font-weight:600;color:var(--teal)}
+.hint{margin-top:1.6rem;font-size:.85rem;color:var(--soft)}
 .hint b{color:var(--teal);font-weight:600}
 
 /* sheet frame */
@@ -111,6 +113,7 @@ tbody tr:nth-child(even) td{background:var(--z,#fafafe)}
 <h1>Planner &amp; Tracker Embedded.</h1>
 <p class="note">Giờ học, tiến độ từng chủ đề theo lộ trình và danh sách nơi đã nộp CV thực tập, gom vào một file. Dưới đây là dashboard với dữ liệu ví dụ của một bạn đang ở tuần thứ 7.</p>
 
+<p class="guide">Trong file có sẵn một sheet <b>Hướng dẫn sử dụng</b> đầy đủ, bạn đọc vài phút là biết cách dùng ngay.</p>
 <p class="hint">Bấm các tab bên dưới để xem từng trang. Ở tab <b>Chủ đề</b>, thử tick ✓ vào một việc rồi quay lại Dashboard: số liệu tự cập nhật.</p>
 <div class="sheet" id="sheet">
   <div class="bar"><i></i><span>VUWEED · Planner &amp; Tracker Embedded</span></div>
@@ -156,6 +159,7 @@ tbody tr:nth-child(even) td{background:var(--z,#fafafe)}
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-p="p-dash" style="--c:var(--navy)">Dashboard</button>
+    <button class="tab" role="tab" aria-selected="false" disabled style="opacity:.55;cursor:default">Hướng dẫn</button>
     <button class="tab" role="tab" aria-selected="false" data-p="p-log" style="--c:var(--teal)">Giờ học</button>
     <button class="tab" role="tab" aria-selected="false" data-p="p-top" style="--c:var(--navy)">Chủ đề</button>
     <button class="tab" role="tab" aria-selected="false" data-p="p-cv" style="--c:var(--coral)">Nộp CV</button>
@@ -171,7 +175,7 @@ tbody tr:nth-child(even) td{background:var(--z,#fafafe)}
 </div>
 
 <a class="buy" href="./#planner">Mua Planner &amp; Tracker</a>
-<p class="price"><b>39.000đ</b> · nhận link Google Sheet, bấm “Tạo bản sao” là dùng được ngay</p>
+<p class="price"><b>39.000đ</b> · nhận link Google Sheet, bấm “Tạo bản sao” là dùng được ngay. Có sẵn sheet hướng dẫn, đọc vài phút là biết cách dùng.</p>
 </div>
 
 <script>
