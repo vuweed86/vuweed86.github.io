@@ -368,8 +368,8 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
         <h2 class="reveal">Ba bước, không cần tài khoản.</h2>
         <div class="steps reveal">
           <div><h3>Chọn</h3><p>Bấm "Mua" ở tài liệu bạn cần để thấy mã QR và nội dung chuyển khoản.</p></div>
-          <div><h3>Chuyển khoản</h3><p>Quét mã bằng app ngân hàng, ghi mã tài liệu kèm email hoặc số Zalo.</p></div>
-          <div><h3>Nhận link</h3><p>Mình gửi link qua email hoặc Zalo trong vòng hai mươi bốn giờ.</p></div>
+          <div><h3>Chuyển khoản</h3><p>Quét mã bằng app ngân hàng, ghi mã tài liệu kèm email.</p></div>
+          <div><h3>Nhận link</h3><p>Mình gửi link qua email trong vòng hai mươi bốn giờ.</p></div>
         </div>
       </div>
     </div>
@@ -401,8 +401,8 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
     <div class="fields" id="ov-fields">
       <label for="ov-name">Họ tên</label>
       <input id="ov-name" autocomplete="name" placeholder="Nguyễn Văn An">
-      <label for="ov-phone">Email hoặc số điện thoại</label>
-      <input id="ov-phone" inputmode="email" autocomplete="email" placeholder="an@gmail.com hoặc 0912345678">
+      <label for="ov-phone">Email nhận tài liệu</label>
+      <input id="ov-phone" type="email" inputmode="email" autocomplete="email" placeholder="nguyenvanan@gmail.com">
     </div>
     <div class="qr" id="qr">Mã VietQR sẽ nằm ở đây</div>
     <dl class="kv">
@@ -446,7 +446,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
   function render(){
     var q=document.getElementById('qr');
     if(!cur.dataset.amount){q.className='qr';q.textContent='Tài liệu này sắp mở bán. Nhắn mình qua TikTok để giữ chỗ.';return;}
-    document.getElementById('ov-note').textContent=cur.dataset.prefix+' - '+(nameI.value.trim()||'Họ Tên')+' - '+(phoneI.value.trim()||'Email/SĐT');
+    document.getElementById('ov-note').textContent=cur.dataset.prefix+' - '+(nameI.value.trim()||'Họ Tên')+' - '+(phoneI.value.trim().replace(/@gmail\.com$/i,'')||'Email');
     if(!q.querySelector('img')){q.className='qr has-img';q.innerHTML='';var im=new Image();im.src='qr-tpbank.jpg';im.alt='Mã VietQR TPBank, chủ tài khoản HA LUC MINH VU';q.appendChild(im);}
   }
   nameI.addEventListener('input',function(){if(cur){render();document.getElementById('ov-copy').textContent='Chép nội dung';}});
@@ -459,7 +459,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       document.getElementById('ov-price').textContent=b.dataset.price;
       document.getElementById('ov-fields').hidden=!sell;
       document.getElementById('ov-note').textContent=sell?'':(b.dataset.code+' - Tên - SĐT');
-      document.getElementById('ov-hint').textContent=sell?'Điền họ tên và email hoặc số điện thoại, bấm Chép nội dung. Quét mã, nhập số tiền '+b.dataset.price+' rồi dán nội dung vào ô lời nhắn. Mình gửi tài liệu qua email hoặc SĐT Zalo trong vòng 24 giờ.':'';
+      document.getElementById('ov-hint').textContent=sell?'Điền họ tên và email, bấm Chép nội dung. Quét mã, nhập số tiền '+b.dataset.price+' rồi dán nội dung vào ô lời nhắn. Mình gửi tài liệu qua email trong vòng 24 giờ.':'';
       document.getElementById('ov-copy').textContent='Chép nội dung';
       render();
       ov.hidden=false; (sell?nameI:document.getElementById('ov-close')).focus();
