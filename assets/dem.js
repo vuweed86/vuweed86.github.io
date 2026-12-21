@@ -2,7 +2,7 @@
    Ẩn danh: mỗi trình duyệt có một mã ngẫu nhiên, không lấy tên, email hay IP.
    Chủ web mở bất kỳ trang nào với ?khongdem=1 để máy mình không bị đếm (?khongdem=0 để bật lại). */
 (function(){
-  var URL_GHI = ''; // link /exec của Apps Script
+  var URL_GHI = 'https://script.google.com/macros/s/AKfycbyYrocLHdIrAGrooy0twalxjzCUYpybMLfKXJ5F7DmQpVWHYnkscep62eNoEog-1R-k/exec'; // link /exec của Apps Script
   var w = window, d = document, nav = navigator;
   function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
   function ss(k, v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); }catch(e){ return null; } }
