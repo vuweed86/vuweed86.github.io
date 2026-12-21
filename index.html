@@ -150,6 +150,14 @@ footer .sign{font:italic 400 1.6rem var(--f-display);color:var(--ink)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin:0}
 .kv dt{color:var(--soft)} .kv dd{margin:0;font-weight:600}
 .panel .small{color:var(--soft);font-size:.9rem}
+.bill{border-top:1px solid var(--hair);padding-top:1.1rem;display:flex;flex-direction:column;gap:.9rem}
+.bill form{display:flex;flex-direction:column;gap:.9rem}
+.fields select{font:400 1rem var(--f-body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--hair);padding:.4rem 0 .5rem;margin-bottom:.6rem;border-radius:0}
+.fields select:focus{outline:none;border-bottom-color:var(--accent)}
+.drop{display:grid;place-items:center;gap:.5rem;min-height:110px;border:1px dashed var(--soft);padding:.9rem;cursor:pointer;color:var(--soft);font-size:.9rem;text-align:center}
+.drop:focus-visible,.drop.on{outline:none;border-color:var(--accent);color:var(--ink)}
+.drop img{max-height:220px;max-width:100%;display:block}
+.bill .ok{color:var(--ink);font-weight:600}
 .panel .row{display:flex;justify-content:space-between;gap:1rem}
 /* motion: one orchestrated hero entrance, a circuit trace that draws itself, quiet scroll reveals */
 .hero{position:relative}
@@ -406,6 +414,28 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       <button class="buy" id="ov-copy">Chép nội dung</button>
       <button class="buy" id="ov-close">Đóng</button>
     </div>
+    <div class="bill" id="bill">
+      <button class="buy" type="button" id="bill-open">Đã chuyển khoản? Gửi ảnh để nhận tài liệu qua email</button>
+      <form id="bill-form" hidden novalidate>
+        <p class="small">Gửi ảnh chụp màn hình chuyển khoản. Mình kiểm tra tiền về rồi gửi tài liệu vào email của bạn, thường trong vài giờ, chậm nhất 24 giờ.</p>
+        <div class="fields">
+          <label for="bill-email">Email nhận tài liệu</label>
+          <input id="bill-email" type="email" inputmode="email" autocomplete="email" placeholder="an@gmail.com">
+          <div id="bill-nhanh-w" class="fields" hidden>
+            <label for="bill-nhanh">Nhánh Roadmap bạn chọn</label>
+            <select id="bill-nhanh"><option value="">Chọn một nhánh</option><option value="rb">Bare-metal</option><option value="ra">Automotive</option><option value="rl">Embedded Linux</option></select>
+          </div>
+        </div>
+        <label class="drop" id="bill-drop" tabindex="0">
+          <input type="file" id="bill-file" accept="image/*" hidden>
+          <span id="bill-drop-t">Bấm để chọn ảnh chuyển khoản<br>hoặc dán ảnh vào đây (Ctrl + V)</span>
+          <img id="bill-prev" alt="Ảnh chuyển khoản bạn đã chọn" hidden>
+        </label>
+        <input type="text" id="bill-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <div class="row"><button class="buy" type="submit" id="bill-send">Gửi ảnh chuyển khoản</button></div>
+        <p class="small" id="bill-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -423,7 +453,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
   phoneI.addEventListener('input',function(){if(cur){render();document.getElementById('ov-copy').textContent='Chép nội dung';}});
   document.querySelectorAll('[data-code]').forEach(function(b){
     b.addEventListener('click',function(){
-      last=b; cur=b;
+      last=b; cur=b; window.VW_CUR=b;
       var sell=!!b.dataset.amount;
       document.getElementById('ov-title').textContent=b.dataset.name;
       document.getElementById('ov-price').textContent=b.dataset.price;
@@ -464,6 +494,69 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
     var t=document.getElementById('ov-note').textContent, btn=this;
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('ov-note'));var s=getSelection();s.removeAllRanges();s.addRange(r);}
     try{navigator.clipboard.writeText(t).then(function(){btn.textContent='Đã chép';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+<script>
+/* Gửi ảnh chuyển khoản: lưu vào Google Sheet qua Apps Script, chủ shop duyệt rồi hệ thống gửi tài liệu qua email. */
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var form=$('bill-form'),open=$('bill-open'),email=$('bill-email'),nh=$('bill-nhanh'),file=$('bill-file'),drop=$('bill-drop'),prev=$('bill-prev'),dropT=$('bill-drop-t'),msg=$('bill-msg'),send=$('bill-send');
+  var cur=null,anh=null,busy=false;
+  function reset(){form.hidden=true;open.hidden=false;anh=null;prev.hidden=true;prev.removeAttribute('src');dropT.hidden=false;msg.textContent='';msg.className='small';send.disabled=false;send.hidden=false;send.parentNode.hidden=false;send.textContent='Gửi ảnh chuyển khoản';form.querySelectorAll('.fields,.drop').forEach(function(x){x.hidden=false;});$('bill-nhanh-w').hidden=true;nh.value='';file.value='';}
+  function chon(b){cur=b;reset();$('bill').hidden=!b.dataset.amount;$('bill-nhanh-w').hidden=b.dataset.code!=='VW00';}
+  document.querySelectorAll('button.buy[data-code]').forEach(function(b){b.addEventListener('click',function(){chon(b);});});
+  if(window.VW_CUR) chon(window.VW_CUR);
+  open.addEventListener('click',function(){
+    var p=$('ov-phone').value.trim(); if(!email.value&&p.indexOf('@')>0) email.value=p;
+    form.hidden=false;open.hidden=true;(email.value?drop:email).focus();
+  });
+  function nen(f){
+    if(!f||!/^image\//.test(f.type)){msg.textContent='File này không phải ảnh, bạn chọn lại nhé.';return;}
+    var url=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){
+      var s=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);anh=c.toDataURL('image/jpeg',0.85);
+      prev.src=anh;prev.hidden=false;dropT.hidden=true;msg.textContent='';
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);msg.textContent='Không đọc được ảnh này, bạn chụp màn hình rồi gửi lại nhé.';};
+    im.src=url;
+  }
+  file.addEventListener('change',function(){nen(file.files[0]);});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}});
+  ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('on');});});
+  ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove('on');});});
+  drop.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files[0])nen(e.dataTransfer.files[0]);});
+  document.addEventListener('paste',function(e){
+    if(form.hidden||$('ov').hidden) return;
+    var it=[].slice.call((e.clipboardData||{}).items||[]).filter(function(x){return x.kind==='file'&&/^image\//.test(x.type);})[0];
+    if(it){e.preventDefault();nen(it.getAsFile());}
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); if(busy) return;
+    var em=email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.textContent='Bạn nhập email để nhận tài liệu nhé.';email.focus();return;}
+    if(cur.dataset.code==='VW00'&&!nh.value){msg.textContent='Bạn chọn nhánh Roadmap nhé.';nh.focus();return;}
+    if(!anh){msg.textContent='Bạn chọn hoặc dán ảnh chuyển khoản nhé.';drop.focus();return;}
+    var url=window.VW_DEM_URL;
+    if(!url){msg.textContent='Chưa gửi được. Bạn nhắn ảnh cho mình qua TikTok nhé.';return;}
+    busy=true;send.disabled=true;send.textContent='Đang gửi…';msg.textContent='';
+    var d={a:'don',sp:cur.dataset.code,email:em,ten:$('ov-name').value.trim(),nhanh:nh.value,note:$('ov-note').textContent,anh:anh,hp:$('bill-hp').value};
+    fetch(url,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){
+      busy=false;
+      if(j&&j.ok){
+        form.querySelectorAll('.fields,.drop').forEach(function(x){x.hidden=true;});send.hidden=true;send.parentNode.hidden=true;
+        msg.className='small ok';msg.textContent='Mình đã nhận ảnh chuyển khoản. Khi kiểm tra tiền đã về, tài liệu sẽ được gửi tới '+em+'. Bạn để ý cả hộp thư Quảng cáo/Spam nha.';
+        if(window.vwDem) window.vwDem('gui-bill-'+cur.dataset.code);
+      } else {
+        send.disabled=false;send.textContent='Gửi ảnh chuyển khoản';msg.textContent=(j&&j.loi)||'Chưa gửi được, bạn thử lại nhé.';
+      }
+    }).catch(function(){
+      busy=false;send.disabled=false;send.textContent='Gửi lại';
+      msg.textContent='Chưa gửi được do mạng. Bạn thử lại, hoặc nhắn ảnh cho mình qua TikTok nhé.';
+    });
   });
 })();
 </script>
