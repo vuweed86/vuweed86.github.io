@@ -16,6 +16,8 @@ main{max-width:1080px;margin:0 auto;padding:40px 16px 64px}
 h1{font:500 44px/1.05 var(--f-head);margin:0}
 h2{font:500 24px/1.2 var(--f-head);margin:0 0 4px}
 .sub{color:var(--soft);font-size:13px;margin:0 0 14px}
+.sub-link{display:inline-block;font:600 13px var(--f-body);color:var(--ink);border:1px solid var(--hair);border-radius:999px;padding:7px 14px;text-decoration:none}
+.sub-link:hover{border-color:var(--ink)}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
 .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .filters button,.me{font:600 13px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--hair);border-radius:999px;padding:7px 14px;cursor:pointer}
@@ -54,7 +56,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:13px;margin-top:10px}
 footer{color:var(--soft);font-size:13px;margin-top:28px}
 </style></head><body><main>
 <header>
-  <div><h1>Thống kê</h1><p class="sub" id="upd">Đang tải…</p></div>
+  <div><h1>Thống kê</h1><p class="sub" id="upd">Đang tải…</p><a class="sub-link" href="gui-tai-lieu.html">Gửi tài liệu cho khách →</a></div>
   <div class="filters" role="group" aria-label="Khoảng thời gian">
     <button data-d="1" aria-pressed="false">Hôm nay</button><button data-d="7" aria-pressed="true">7 ngày</button><button data-d="30" aria-pressed="false">30 ngày</button><button data-d="90" aria-pressed="false">90 ngày</button>
     <button class="me" id="me" type="button"></button>

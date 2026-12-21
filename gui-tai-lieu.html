@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gửi tài liệu · VUWEED</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Mulish:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2ece2;--card:#f8f4ee;--ink:#2b2621;--soft:#7d746a;--hair:#ddd3c5;--acc:#1800ad;--ok:#1d6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:32px 16px 64px}
+h1{font:500 clamp(34px,6vw,50px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 26px/1.15 'Cormorant Garamond',Georgia,serif;margin:0}
+p{margin:0}
+.sub{color:var(--soft);margin-bottom:22px;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:16px;margin-bottom:20px}
+label{font-size:13px;color:var(--soft);display:block;margin-bottom:4px}
+input[type=text]{font:16px Mulish,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:10px;padding:10px 12px;width:min(320px,100%);min-height:44px}
+.seg{display:flex;border:1px solid var(--hair);border-radius:999px;overflow:hidden}
+.seg button{font:600 14px Mulish,sans-serif;background:transparent;color:var(--ink);border:0;padding:0 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.combo{grid-column:1/-1;border-color:var(--acc)}
+.kind{font-size:13px;color:var(--soft)}
+.links{display:flex;flex-direction:column;gap:6px}
+.link{display:flex;gap:8px;align-items:center;font-size:14px}
+.link span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+.link a{color:var(--acc);font-weight:600;white-space:nowrap}
+textarea{font:15px/1.5 Mulish,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:10px;padding:10px 12px;width:100%;resize:vertical;min-height:170px}
+.combo textarea{min-height:230px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:700 14px Mulish,sans-serif;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--hair)}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:14px}.top a{color:var(--soft)}
+#lock{max-width:420px;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+#lock input[type=password]{font:16px Mulish,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+#err{color:#a3261b;font-size:14px;min-height:1.2em}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+.note{font-size:13px;color:var(--soft);margin-top:22px;max-width:70ch}
+.link a{color:var(--ink,#2b2620);font-weight:600;text-underline-offset:3px}
+</style></head><body><main>
+<div class="top"><a href="thong-ke.html">← Thống kê</a><button class="btn ghost" type="button" id="khoa" hidden>Khóa lại</button></div>
+<h1>Gửi tài liệu</h1>
+<p class="sub">Chọn tài liệu khách đã mua, nhập tên rồi bấm <b>Chép tin nhắn</b> để dán vào Zalo hoặc email. Tin nhắn đã kèm sẵn link và cách mở.</p>
+
+<form id="lock">
+  <label for="mk">Mật khẩu</label>
+  <input type="password" id="mk" autocomplete="current-password" required>
+  <label class="chk"><input type="checkbox" id="nho" checked> Nhớ trên máy này</label>
+  <p id="err" role="alert"></p>
+  <button class="btn" type="submit">Mở</button>
+</form>
+<div id="app" hidden>
+<div class="bar">
+  <div><label for="ten">Tên khách (có thể bỏ trống)</label><input type="text" id="ten" placeholder="ví dụ: Minh" autocomplete="off"></div>
+  <div><label>Gửi qua</label><div class="seg" role="group" aria-label="Kênh gửi"><button type="button" data-k="zalo" aria-pressed="true">Zalo</button><button type="button" data-k="email" aria-pressed="false">Email</button></div></div>
+</div>
+
+<div class="grid" id="grid"></div>
+</div>
+<p class="note">Link tài liệu được mã hóa, chỉ mở được khi nhập đúng mật khẩu. Trang không hiện trên menu web và Google không tìm thấy.</p>
+</main>
+<script>
+{
+const L={
+  pv:{t:'40 câu phỏng vấn nhúng (PDF)',u:'',how:'Bạn bấm link để xem, hoặc bấm nút tải xuống ở góc trên để lưu file PDF về máy.'},
+  pl:{t:'Planner & Tracker (Google Sheet)',u:'',how:'Bạn bấm link, chọn "Tạo bản sao" để có bản riêng trong Drive của bạn, rồi đọc sheet Hướng dẫn vài phút là dùng được.'},
+  rb:{t:'Embedded Roadmap 6 tháng · Bare-metal',u:''},
+  ra:{t:'Embedded Roadmap 6 tháng · Automotive',u:''},
+  rl:{t:'Embedded Roadmap 6 tháng · Embedded Linux',u:''},
+  r3:{t:'Embedded Roadmap 6 tháng · Trọn bộ 3 nhánh',u:''}
+};
+const BLOB={"s": "SErFkedfeLPWub75Ega3qg==", "i": "VG4rltPwvglc0bZB", "n": 310000, "c": "gHDf8PrL8x+CJpk4PQZPETRrB/Dq8Wf/AHB1nJxCGq2bLNOrIBCd8F795EwsYZkVHCzh0GroWliP8FRmZ1pw7AGDXiCUJAzf6XQeX/MBzst/GBv3IGapWbS8rN51CiWou5LVAR4ckqJ2SlISmdyYGeVMO5BliGFCJ1nkALFL2vZKw0dCP9WKGNKRc/Un4SPoVH/L8kg4vjzYmnS1x8Wrpvj2ga0xG9SfH7lk2yzmfo3wR+YkQlIsJuiA/uuqEYmLTF+qH19SIGdxX6+Mo7oh11eyT2Cj8gUfxpikiKIsKXFArwjbPi4PFAf9+d+upNkNqazEhC7S9AjZeIPgNC8xLyJH6wjD9JhtMrz4HKdA1eU8dPVqz304om1RPkAHxJA8KqTzO0QEXur2qhbEAVAAloYiKsM6potsebXszWoaJQhx/J1Q59EE88bXH0jnGrFMVfqyQGrVqEeV/TT1EfoWuMjmvtQYm5b9jz/lw02SiQbve4dG+m0ypumCdXgp3MvAORW1HFpswXiPw6+u0OSNyQl8mmgMfDYrI9i8NmMXDEiBnnZ5e8kP2DWV5oVclN6pRJPuBp7FZqujCYI2xekrUJfN1UoFRSWVU7raxSbztX9YWg/UdRJc3SAfWXo64JFsEbqJUfThhV2h3AvO6MQZ6PcV0hV6e8dCN7dwM2b7USSCKoUJ15IilCr7t1Ga+dZVAYmgJ9TCgJoBDAQ9hUh7evpypodStWS0r7AhoN6c7FMiPtrxvXYkVOQ62JRqdpJ7zrQ6GazG3BU9NJyMpZk3j7zX8beQ4Y2h/eo1ixjHqz1SwZrLJTH+DK+DaEbJ0P/WxvQ7m9pgBcpabYIIUHjlQyfvow15RoqBmuF1rtPz8RRwZfxmGuNmw7dSTR6yuQ068plITFkgmyBdZLJjRmYAvI2L6yrpa59JBFx9jJQEF4ZrVq6qEDp8L+zUpdOYqbQfgTY2g1CaRaF4eHU="};
+const NOTION='Bạn mở link bằng Notion (tạo tài khoản miễn phí nếu chưa có), bấm "Duplicate" ở góc trên bên phải để lưu roadmap vào Notion của bạn rồi bắt đầu tick từng tuần.';
+const P=[
+  {id:'pv',name:'40 câu phỏng vấn nhúng',kind:'PDF trên Google Drive',items:['pv']},
+  {id:'pl',name:'Planner & Tracker',kind:'Google Sheet, khách tự tạo bản sao',items:['pl']},
+  {id:'rb',name:'Roadmap Bare-metal',kind:'Notion, khách bấm Duplicate',items:['rb']},
+  {id:'ra',name:'Roadmap Automotive',kind:'Notion, khách bấm Duplicate',items:['ra']},
+  {id:'rl',name:'Roadmap Embedded Linux',kind:'Notion, khách bấm Duplicate',items:['rl']},
+  {id:'r3',name:'Roadmap trọn bộ 3 nhánh',kind:'Notion, khách bấm Duplicate',items:['r3']},
+  {id:'tb',name:'Trọn bộ ba tài liệu',kind:'Roadmap 3 nhánh + 40 câu phỏng vấn + Planner',items:['r3','pv','pl'],combo:true}
+];
+const $=s=>document.querySelector(s);
+let kenh='zalo';
+try{kenh=localStorage.getItem('vw-kenh')||'zalo';}catch(e){}
+
+function msg(p){
+  const ten=$('#ten').value.trim(), chao=ten?('Chào '+ten+', c'):'C';
+  const goi=p.combo?'bộ tài liệu':p.name;
+  const parts=p.items.map(k=>{const x=L[k];const how=x.how||NOTION;
+    return (p.items.length>1?('• '+x.t+':\n'):'')+x.u+'\n'+how;});
+  let s=chao+'ảm ơn bạn đã ủng hộ '+goi+' của VUWEED nhé!\n\n'+(p.items.length>1?'Mình gửi bạn các tài liệu:\n\n':'Link tài liệu của bạn đây:\n')+parts.join('\n\n')+'\n\nCó chỗ nào chưa mở được thì bạn nhắn mình nha. Chúc bạn học tốt và sớm có công việc như ý!';
+  if(kenh==='email') s+='\n\nThanks and Best Regards,\nVUWEED';
+  return s;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function build(){
+$('#grid').innerHTML=P.map(p=>`<section class="card${p.combo?' combo':''}" data-p="${p.id}">
+  <div><h2>${esc(p.name)}</h2><p class="kind">${esc(p.kind)}</p></div>
+  <div class="links">${p.items.map(k=>`<div class="link"><span title="${esc(L[k].u)}">${esc(p.items.length>1?L[k].t:L[k].u)}</span><a href="${esc(L[k].u)}" target="_blank" rel="noopener">Mở</a><button class="btn ghost" type="button" data-copy="${k}">Chép link</button></div>`).join('')}</div>
+  <textarea id="m-${p.id}" aria-label="Tin nhắn gửi khách: ${esc(p.name)}"></textarea>
+  <div class="row"><button class="btn" type="button" data-msg="${p.id}">Chép tin nhắn</button></div>
+</section>`).join('');
+
+function render(){
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===kenh)));
+  P.forEach(p=>{$('#m-'+p.id).value=msg(p);});
+}
+function flash(b,txt){const o=b.textContent;b.textContent=txt;b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done');},1600);}
+function copy(text,b){
+  const ok=()=>flash(b,'Đã chép');
+  try{navigator.clipboard.writeText(text).then(ok,()=>fallback(text,b));}catch(e){fallback(text,b);}
+}
+function fallback(text,b){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');flash(b,'Đã chép');}catch(e){flash(b,'Bôi đen để chép');}t.remove();}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.k){kenh=b.dataset.k;try{localStorage.setItem('vw-kenh',kenh);}catch(_){}render();}
+  else if(b.dataset.copy){copy(L[b.dataset.copy].u,b);}
+  else if(b.dataset.msg){copy($('#m-'+b.dataset.msg).value,b);}
+});
+$('#ten').addEventListener('input',render);
+render();
+}
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function mo(pass){
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(BLOB.s),iterations:BLOB.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(BLOB.i)},k,b64(BLOB.c));
+  const u=JSON.parse(new TextDecoder().decode(pt));
+  Object.keys(u).forEach(x=>{if(L[x])L[x].u=u[x];});
+  $('#lock').hidden=true;$('#app').hidden=false;$('#khoa').hidden=false;build();
+}
+$('#lock').addEventListener('submit',async e=>{
+  e.preventDefault();$('#err').textContent='Đang mở…';
+  const p=$('#mk').value;
+  try{await mo(p);$('#err').textContent='';try{if($('#nho').checked)localStorage.setItem('vw-mk',p);}catch(_){}}
+  catch(_){$('#err').textContent='Sai mật khẩu, bạn thử lại nhé.';}
+});
+$('#khoa').addEventListener('click',()=>{try{localStorage.removeItem('vw-mk');}catch(_){}location.reload();});
+let saved=null;try{saved=localStorage.getItem('vw-mk');}catch(_){}
+if(saved)mo(saved).catch(()=>{try{localStorage.removeItem('vw-mk');}catch(_){}});
+}
+</script>
+</body></html>
