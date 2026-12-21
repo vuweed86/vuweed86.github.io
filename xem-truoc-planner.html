@@ -243,4 +243,5 @@ function play(){if(played)return;played=true;sheet.classList.add("go");setTimeou
 if("IntersectionObserver" in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){play();o.disconnect()}})},{threshold:.25}).observe(sheet)}else play();
 })();
 </script>
+<script src="assets/dem.js"></script>
 </body></html>
