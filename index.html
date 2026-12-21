@@ -548,7 +548,7 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
       busy=false;
       if(j&&j.ok){
         form.querySelectorAll('.fields,.drop').forEach(function(x){x.hidden=true;});send.hidden=true;send.parentNode.hidden=true;
-        msg.className='small ok';msg.textContent='Mình đã nhận ảnh chuyển khoản. Khi kiểm tra tiền đã về, tài liệu sẽ được gửi tới '+em+'. Bạn để ý cả hộp thư Quảng cáo/Spam nha.';
+        msg.className='small ok';msg.textContent='Mình đã nhận ảnh chuyển khoản. Khi kiểm tra giao dịch thành công, tài liệu sẽ được gửi tới '+em+'. Bạn để ý cả hộp thư Quảng cáo/Spam nha.';
         if(window.vwDem) window.vwDem('gui-bill-'+cur.dataset.code);
       } else {
         send.disabled=false;send.textContent='Gửi ảnh chuyển khoản';msg.textContent=(j&&j.loi)||'Chưa gửi được, bạn thử lại nhé.';
