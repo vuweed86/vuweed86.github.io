@@ -23,6 +23,12 @@ button:disabled{opacity:.5;cursor:default}
 #kq{font-weight:700;margin-top:18px}
 .tt{display:inline-block;border:1px solid var(--hair);border-radius:999px;padding:1px 10px;font-size:14px}
 .note{color:var(--soft);font-size:14px;margin-top:18px}
+.mail{margin-top:20px;border-top:1px solid var(--hair);padding-top:16px}
+.mail label{display:block;color:var(--soft);font-size:13px;margin:10px 0 4px}
+.mail input,.mail textarea{width:100%;font:400 15px/1.5 var(--f-body);color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:10px;padding:10px 12px}
+.mail textarea{min-height:300px;resize:vertical}
+.mail input:read-only,.mail textarea:read-only{background:transparent}
+.lnk{background:none;border:0;color:var(--soft);font:600 13px var(--f-body);padding:6px 0;text-decoration:underline;cursor:pointer}
 </style></head><body><main>
 <p class="lb">Duyệt đơn</p>
 <h1 id="ttl">Đang tải đơn…</h1>
@@ -37,6 +43,14 @@ button:disabled{opacity:.5;cursor:default}
   </dl>
   <p class="lb" style="margin-top:16px">Khách sẽ nhận</p>
   <ul id="docs"></ul>
+  <div class="mail" id="mail" hidden>
+    <p class="lb" style="margin:0">Mail gửi khách <span id="mail-tip">(đọc lại và sửa nếu muốn trước khi gửi)</span></p>
+    <label for="sub">Tiêu đề</label>
+    <input id="sub" maxlength="200">
+    <label for="body">Nội dung</label>
+    <textarea id="body" maxlength="20000"></textarea>
+    <button type="button" class="lnk" id="goc" hidden>Khôi phục nội dung gốc</button>
+  </div>
   <div class="row" id="act" hidden>
     <button type="button" id="ok">Gửi tài liệu cho khách</button>
     <button type="button" id="no" class="ghost">Từ chối</button>
@@ -52,20 +66,31 @@ button:disabled{opacity:.5;cursor:default}
   var $=function(i){return document.getElementById(i);};
   var q=new URLSearchParams(location.search),id=q.get('id')||'',k=q.get('k')||'',U=window.VW_DEM_URL;
   try{history.replaceState(null,'',location.pathname);}catch(e){}
+  var goc=null;
   function loi(t){$('ttl').textContent=t;}
+  function doi(){$('goc').hidden=!goc||($('sub').value===goc.sub&&$('body').value===goc.body);}
+  $('sub').addEventListener('input',doi);$('body').addEventListener('input',doi);
+  $('goc').addEventListener('click',function(){if(goc){$('sub').value=goc.sub;$('body').value=goc.body;doi();}});
   if(!id||!k||!U){loi('Link duyệt không đầy đủ.');return;}
   fetch(U+'?a=don&id='+encodeURIComponent(id)+'&k='+encodeURIComponent(k)).then(function(r){return r.json();}).then(function(o){
     if(!o||!o.ok){loi((o&&o.loi)||'Không tìm thấy đơn.');return;}
     $('ttl').textContent=o.sp;$('id').textContent=o.id;$('gia').textContent=o.gia;$('note').textContent=o.note;
     $('ten').textContent=o.ten;$('email').textContent=o.email;$('tt').textContent=o.tt;
     $('docs').innerHTML='';(o.docs||[]).forEach(function(d){var li=document.createElement('li');li.textContent=d;$('docs').appendChild(li);});
-    $('card').hidden=false;$('act').hidden=o.tt!=='Chờ duyệt';
+    var cho=o.tt==='Chờ duyệt';
+    if(o.mail){goc=o.mail;$('sub').value=o.mail.sub;$('body').value=o.mail.body;$('mail').hidden=false;
+      $('sub').readOnly=$('body').readOnly=!cho;if(!cho)$('mail-tip').textContent='(nội dung mặc định)';}
+    $('card').hidden=false;$('act').hidden=!cho;
   }).catch(function(){loi('Không tải được đơn, bạn kiểm tra mạng rồi tải lại trang nhé.');});
   function chay(a,btn){
     $('ok').disabled=$('no').disabled=true;btn.textContent='Đang xử lý…';
-    fetch(U,{method:'POST',body:JSON.stringify({a:a,id:id,k:k})}).then(function(r){return r.json();}).then(function(j){
+    var d={a:a,id:id,k:k};
+    if(a==='duyet'&&goc){
+      if(!$('sub').value.trim()||!$('body').value.trim()){$('kq').textContent='Tiêu đề và nội dung mail không được để trống.';$('ok').disabled=$('no').disabled=false;$('ok').textContent='Gửi tài liệu cho khách';return;}
+      d.sub=$('sub').value;d.body=$('body').value;}
+    fetch(U,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){
       $('kq').textContent=j.ok?j.msg:('Lỗi: '+(j.loi||'không rõ'));
-      if(j.ok){$('act').hidden=true;$('tt').textContent=a==='duyet'?'Đã gửi':'Từ chối';}
+      if(j.ok){$('act').hidden=true;$('sub').readOnly=$('body').readOnly=true;$('goc').hidden=true;$('tt').textContent=a==='duyet'?'Đã gửi':'Từ chối';}
       else{$('ok').disabled=$('no').disabled=false;$('ok').textContent='Gửi tài liệu cho khách';$('no').textContent='Từ chối';delete $('no').dataset.c;}
     }).catch(function(){$('kq').textContent='Mạng lỗi, bạn bấm lại nhé.';$('ok').disabled=$('no').disabled=false;$('ok').textContent='Gửi tài liệu cho khách';});
   }
