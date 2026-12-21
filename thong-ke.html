@@ -100,7 +100,9 @@ var NAMES={
   'link-form-tu-van-menu':'Form tư vấn (menu)','link-form-tu-van-dau-trang':'Form tư vấn (đầu trang)','link-form-mentor':'Form khảo sát mentor',
   'link-tiktok-menu':'TikTok (menu)','link-tiktok-cuoi-trang':'TikTok (cuối trang)',
   'mua-VW01':'Mua: Roadmap','mua-VW02':'Mua: 40 câu PV','mua-VW03':'Mua: Planner','mua-VW00':'Mua: Trọn bộ',
-  'chep-RM':'Chép CK: Roadmap','chep-40PV':'Chép CK: 40 câu PV','chep-PL':'Chép CK: Planner','chep-TB':'Chép CK: Trọn bộ'
+  'chep-RM':'Chép CK: Roadmap','chep-40PV':'Chép CK: 40 câu PV','chep-PL':'Chép CK: Planner','chep-TB':'Chép CK: Trọn bộ',
+  'gui-bill-VW01B':'Gửi ảnh CK: Roadmap Bare-metal','gui-bill-VW01A':'Gửi ảnh CK: Roadmap Automotive','gui-bill-VW01L':'Gửi ảnh CK: Roadmap Linux','gui-bill-VW01T':'Gửi ảnh CK: Roadmap 3 nhánh',
+  'gui-bill-VW02':'Gửi ảnh CK: 40 câu PV','gui-bill-VW03':'Gửi ảnh CK: Planner','gui-bill-VW00':'Gửi ảnh CK: Combo Khởi đầu','gui-bill-VW00T':'Gửi ảnh CK: Combo Trọn bộ'
 };
 var SRC={'tiktok':'TikTok','google':'Google','facebook':'Facebook','zalo':'Zalo','youtube':'YouTube','instagram':'Instagram','truc-tiep':'Gõ link / không rõ','coccoc':'Cốc Cốc','bing':'Bing','linkedin':'LinkedIn','khac':'Khác'};
 var DEV={'dien-thoai':'Điện thoại','may-tinh':'Máy tính','tablet':'Máy tính bảng'};
@@ -190,7 +192,8 @@ function render(){
   bars($('bBr'),uniq(views,function(r){return r.b||'Khác';}));
   bars($('bPage'),count(views,function(r){return String(r.p||'').split('#')[0]||'trang-chu';}),PAGE);
   bars($('bClick'),count(clicks,function(r){return r.k;}),NAMES);
-  var fun=[['Ghé web',nVis],['Bấm nút Mua',Object.keys(buyV).length],['Chép nội dung CK',Object.keys(copyV).length]];
+  var billV={};clicks.forEach(function(r){if(/^gui-bill-/.test(r.k))billV[r.v]=1;});
+  var fun=[['Ghé web',nVis],['Bấm nút Mua',Object.keys(buyV).length],['Chép nội dung CK',Object.keys(copyV).length],['Gửi ảnh CK',Object.keys(billV).length]];
   $('bFun').innerHTML=fun.map(function(f){var pc=nVis?Math.round(f[1]/nVis*100):0;
     return '<li><span class="lbl">'+f[0]+'</span><span class="t"><i style="width:'+Math.max(2,pc)+'%"></i></span><span class="n">'+fmt(f[1])+' · '+pc+'%</span></li>';}).join('');
 
@@ -225,7 +228,7 @@ function visitors(rows){
   if(!list.length){$('tVis').innerHTML='<tr><td class="empty">Chưa có khách trong khoảng này</td></tr>';return;}
   function when(t){return t.slice(8,10)+'/'+t.slice(5,7)+' '+t.slice(11,16);}
   $('tVis').innerHTML='<tr><th>Khách</th><th>Lần cuối</th><th>Từ</th><th>Thiết bị</th><th class="num">Số lần ghé</th><th>Đã làm</th></tr>'+list.map(function(x){
-    var acts=Object.keys(x.acts).map(function(k){return '<span class="tag'+(/^(chep|mua)-/.test(k)?' hot':'')+'">'+esc(nm(NAMES,k))+(x.acts[k]>1?' ×'+x.acts[k]:'')+'</span>';}).join('');
+    var acts=Object.keys(x.acts).map(function(k){return '<span class="tag'+(/^(chep|mua|gui-bill)-/.test(k)?' hot':'')+'">'+esc(nm(NAMES,k))+(x.acts[k]>1?' ×'+x.acts[k]:'')+'</span>';}).join('');
     return '<tr><td>#'+esc(String(x.v).slice(0,6))+(x.isNew?' <span class="tag new">mới</span>':'')+'</td><td>'+when(x.last)+'</td><td>'+esc(nm(SRC,x.r))+'</td><td>'+esc(nm(DEV,x.dv))+' · '+esc(x.b||'')+'</td><td class="num">'+Object.keys(x.s).length+'</td><td>'+(acts||'<span style="color:var(--soft)">Chỉ xem</span>')+'</td></tr>';}).join('');
 }
 
