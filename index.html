@@ -468,13 +468,9 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
 })();
 </script>
 <script>
-/* Bộ đếm không cần tài khoản (abacus.jasoncameron.dev). Xem số liệu ở /thong-ke.html.
-   Đếm: lượt xem trang, lượt bấm link có data-dem, nút Mua, nút Chép nội dung. */
+/* Gắn sự kiện bấm nút Mua và Chép nội dung vào bộ đếm (assets/dem.js). */
 (function(){
-  var NS='vuweed86-github-io';
-  function dem(k){try{fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+k,{mode:'no-cors',keepalive:true});}catch(e){}}
-  try{if(!sessionStorage.getItem('dem-xem')){sessionStorage.setItem('dem-xem','1');dem('xem-trang');}}catch(e){dem('xem-trang');}
-  document.querySelectorAll('[data-dem]').forEach(function(a){a.addEventListener('click',function(){dem(a.dataset.dem);});});
+  function dem(k){ if(window.vwDem) window.vwDem(k); }
   document.querySelectorAll('button.buy[data-code]').forEach(function(b){b.addEventListener('click',function(){dem('mua-'+b.dataset.code);});});
   document.getElementById('ov-copy').addEventListener('click',function(){
     var c=(document.getElementById('ov-note').textContent.split(' - ')[0]||'').trim();
@@ -482,4 +478,5 @@ button.buy[data-code]{font-weight:700;color:var(--accent);display:inline-block;t
   });
 })();
 </script>
+<script src="assets/dem.js"></script>
 </body></html>
